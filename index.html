@@ -1,0 +1,572 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CEDIS 3D | Dr. Juan Baldemar Garza Villegas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f8;color:#142333;font:14px/1.42 Arial,sans-serif}header{background:#0b355c;color:white;padding:11px 16px}h1,h2,h3,p{margin:0 0 6px}h1{font-size:23px}h2{font-size:19px}h3{font-size:15px}header p{color:#d0e3f2}button,select,input{font:bold 14px Arial;color:#172636;background:white;border:1px solid #d3dce5;border-radius:6px;padding:9px;max-width:100%}button,select{cursor:pointer}button:hover{box-shadow:inset 0 0 0 2px #65abe0}.on,.primary{background:#105990;color:white}.yellow{background:#ffad12;border-color:#ffad12;color:#182434}.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.seg{display:flex}.seg button{border-radius:0;margin-right:-1px}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}#scenario{width:245px}#note,.notice{background:#fff4d9;padding:9px 15px;border-bottom:1px solid #f3d498}.notice{border:0;border-radius:8px;margin:10px 0}main{padding:12px 16px;max-width:1800px;margin:auto}.grid{display:grid;grid-template-columns:minmax(0,2.18fr) minmax(377px,1fr);gap:12px;align-items:start}section,aside,details{background:white;border:1px solid #d5dfe9;border-radius:12px;overflow:hidden;margin-bottom:12px}section,details,.pad{padding:14px}#view{padding:0;position:relative}canvas{display:block;width:100%;aspect-ratio:1.32;touch-action:none;cursor:grab;background:#d3dce5}#view:fullscreen canvas{height:85vh}#badge,#clock{position:absolute;color:white;background:#102e49de;padding:6px 10px;border-radius:7px;pointer-events:none;font-weight:bold}#badge{right:12px;top:10px;font-size:12px}#clock{right:5%;top:34%;font-size:19px}nav{gap:0;background:#f5f8fb;flex-wrap:nowrap}nav button{flex:1;background:none;border:none;border-bottom:3px solid transparent;border-radius:0;padding:14px 4px;color:#526377}nav .on{background:white;color:#09528c;border-color:#09528c}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.tile,.soft{background:#f4f8fb;border-radius:7px;padding:9px}.tile strong{font-size:21px;display:block}small,.muted,label{color:#526479;font-size:12px}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:7px 3px;border-bottom:1px solid #e0e7ed;text-align:right}td:first-child,th:first-child{text-align:left}th{color:#536477;font-size:12px}i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}#panel{min-height:440px;max-height:835px;overflow:auto}.between{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:6px 0}.between input{width:95px}.bar{background:#e9eff4;height:15px;border-radius:3px;overflow:hidden}.bar div{height:100%}.rack{display:grid;grid-template-columns:32px repeat(16,1fr);gap:2px;margin-bottom:8px}.rack button{border:none;padding:0;height:13px;border-radius:2px}.rack b{grid-row:span 4;align-self:center}#racks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}summary{font-size:17px;font-weight:bold;cursor:pointer}dialog{border:0;border-radius:15px;max-width:min(560px,94vw);color:inherit;padding:24px}dialog::backdrop{background:#061e3880}a{color:#075993}li{margin:7px 0}#tour:empty{display:none}#tour{padding:10px;background:#fff4d9}.scroll{overflow:auto}#results td{white-space:nowrap}#panel .soft{margin-top:10px}#panel p{font-size:13px}.wide{margin-top:10px}#view .pad{padding:10px}label select{padding:6px}input[type=range]{width:86px;padding:0;vertical-align:middle}
+@media(max-width:990px){.grid{grid-template-columns:1fr}#racks{grid-template-columns:repeat(2,1fr)}main{padding:8px}#clock{font-size:13px}#badge{font-size:10px;top:3px}#panel{max-height:none}}@media(max-width:550px){header{padding:10px}h1{font-size:20px}button,select{font-size:12px;padding:8px 6px}#scenario{width:160px}td,th{font-size:11px}.pad{padding:8px}.tile strong{font-size:17px}#racks{grid-template-columns:1fr}#clock{font-size:10px;padding:4px}canvas{aspect-ratio:1.12}.tile{padding:5px}}
+
+#hud,#cams{display:none}.demo{position:fixed!important;inset:0;z-index:50;background:#b7c5cd;border:0;border-radius:0;margin:0}.demo canvas{height:100%;width:100%}.demo #hud,.demo #cams{display:flex;position:absolute;left:2%;right:2%;gap:8px;align-items:center}.demo #hud{top:2%;justify-content:space-between}.demo #cams{bottom:2%;overflow:auto;background:#1b354e;border-radius:10px;padding:8px}.demo #cams button{background:transparent;color:#e4eff8;border:0;flex:1;font-size:15px}.demo #badge,.demo #clock,.demo .pad,.demo #tour{display:none}#hudInfo{display:flex;align-items:center;justify-content:space-around;background:#1b354e;color:white;border-radius:10px;padding:8px;gap:10px;min-width:72%}#hudInfo small{color:#d2e2ef}#hudInfo b{font-size:21px}.demo #hud button{padding:13px}.demo #cams button.on{background:#356281}
+footer{padding:18px;background:#0b355c;color:white;border-radius:10px;text-align:center}footer p{margin:4px 0;color:#e5eff8}footer button{margin-top:8px}#results th{min-width:90px}#results td:first-child,#results th:first-child{position:sticky;left:0;background:white;max-width:155px;white-space:normal}#results th:first-child{min-width:105px}#results table{margin:8px 0}
+.manual-doc{display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:100%;font:bold 14px/1.2 Arial,sans-serif;padding:9px 11px;border-radius:6px;color:#0b355c;background:#edf6ff;border:1px solid #b7d5ed;text-decoration:none;text-align:center}
+.manual-doc:before{content:"↓";font-size:17px;line-height:1}
+.manual-doc:hover,.manual-doc:focus-visible{background:#d5ebff;outline:2px solid #2788cb;outline-offset:1px}
+dialog .manual-doc{width:100%;margin:0 0 15px;padding:11px}
+
+a.task-doc{color:#633406;background:#ffedc6;border-color:#f4bd52}
+a.task-doc:hover,a.task-doc:focus-visible{background:#ffdd93;outline-color:#d28a18}
+dialog .manual-doc:not(.task-doc){margin-bottom:7px}
+</style>
+<header><h1>Simulador 3D de operaciones en CEDIS</h1><p>Inventario multinivel, flujo de pedidos y OEE en tiempo real · Datos sintéticos · Creador de esta versión académica · <b>Dr. Juan Baldemar Garza Villegas</b></p>
+<div class=row><button class=yellow id=pause onclick="toggle()">Ⅱ Pausa</button><div class=seg id=speeds></div><select id=scenario onchange="preset()"></select><button onclick="reset()">Reiniciar</button><button onclick="demo(true)">Modo demostración</button><button onclick="help(0)">Guía de uso</button><button onclick="help(1)">Glosario y fórmulas</button><div class=seg><button id=es type=button lang=es>ES</button><button id=en type=button lang=en>EN</button></div></div></header>
+<div id=note></div><main><div class=grid><section id=view><canvas id=scene></canvas><div id=hud><div id=hudInfo></div><button onclick="demo(false)">Salir</button></div><div id=cams></div><div id=badge>Dr. Juan Baldemar Garza Villegas</div><div id=clock></div><div id=tour></div>
+<div class="row pad"><div class=seg><button id=d3 onclick="camera(false)">3D</button><button id=d2 onclick="camera(true)">Plano 2D</button></div><button onclick="zoom(1.25)">＋</button><button onclick="zoom(.8)">−</button><button onclick="home()">⌂</button><label>Luz <select id=light><option value=0>Por hora</option><option value=.88>Amanecer</option><option value=1.05>Mediodía</option><option value=.81>Atardecer</option><option value=1>Natural</option><option value=.74>Nocturna</option><option value=1.13>Fría</option></select></label><label>Intensidad <input id=bright type=range min=60 max=130 value=100></label><label>Racks <select id=steel><option>Clase ABC</option><option>Llenado</option><option>Frecuencia</option><option>Antigüedad</option><option>Cartón</option></select></label><label>Niveles <select id=levels><option>4</option><option>3</option><option>2</option><option>1</option></select></label><label>Etiquetas <select id=labels><option>Escaneos</option><option>Personal</option><option>Sin etiquetas</option></select></label><label><input type=checkbox id=heat>Mapa de calor</label><label><input type=checkbox id=presence>Luz por presencia</label><label>Calidad <select id=quality onchange="resize()"><option value=1.5>Automática</option><option value=.8>Baja</option><option value=1.6>Alta</option><option value=1>Media</option><option value=2>Máxima</option></select></label><button onclick="full()">Pantalla completa</button><button onclick="save('CEDIS.png',scene.toDataURL())">Guardar imagen</button><small id=hint>Arrastre para girar e inclinar. Use la rueda para acercar y seleccione una persona o rack.</small></div></section>
+<aside><nav id=tabs></nav><div class=pad id=panel></div></aside></div>
+<section><div class=between><h2>Tiempo del personal y pérdidas</h2><select id=period onchange="refresh()"><option>Últimos 60 min</option><option selected>Turno completo</option></select></div><p id=scope class=muted></p><div id=kpis class=tiles></div><div class=grid><div id=loss></div><div><h3>Tendencia del OEE · 60 min móviles</h3><div id=chart></div></div></div></section>
+<section><h2>Inventario por hilera y nivel</h2><p class=muted>Seleccione una celda para localizarla. N1 abajo · N2 a N4 en reserva. Cada posición admite 8 unidades.</p><div id=legend class=row></div><div id=racks class=wide></div><b id=selected></b><div class=soft id=oweDetails></div></section>
+<section><h2>Experimento de escenarios</h2><p>Compare turnos de ocho horas con la misma semilla por réplica. La demanda puede variar según el intervalo de llegada. Seleccione los escenarios que desee contrastar.</p><div id=choices class=row></div><div class=row><label>Réplicas <select id=reps><option>5</option><option selected>10</option><option>20</option><option>30</option></select></label><button id=runBatch class=primary onclick="experiment()">Correr experimento</button><button id=csv disabled onclick="download()">Descargar CSV</button></div><div class=scroll id=results></div></section>
+<section><h2>Recorrido guiado</h2><div class=row id=stops></div></section>
+<details><summary>Supuestos y referencias</summary><div id=refs></div><ol>
+<li>Boysen, N., de Koster, R., &amp; Weidinger, F. (2019). Warehousing in the e-commerce era: A survey. <em>European Journal of Operational Research, 277</em>(2), 396–411. <a href="https://doi.org/10.1016/j.ejor.2018.08.023">DOI</a></li>
+<li>Chiaraviglio, A., Grimaldi, S., Zenezini, G., &amp; Rafele, C. (2025). Overall Warehouse Effectiveness (OWE): A new integrated performance indicator for warehouse operations. <em>Logistics, 9</em>(1), 7. <a href="https://doi.org/10.3390/logistics9010007">DOI</a></li>
+<li>de Koster, R., Le-Duc, T., &amp; Roodbergen, K. J. (2007). Design and control of warehouse order picking: A literature review. <em>European Journal of Operational Research, 182</em>(2), 481–501. <a href="https://doi.org/10.1016/j.ejor.2006.07.009">DOI</a></li>
+<li>Gatewood, A. K., &amp; Drake, M. J. (Eds.). (2024). <em>ASCM supply chain dictionary</em> (18th ed.). Association for Supply Chain Management.</li>
+<li>Richards, G. (2025). <em>Warehouse management: The definitive guide to improving efficiency and minimizing costs in the modern warehouse</em> (5th ed.). Kogan Page.</li></ol></details>
+<section id=classroom></section><footer><strong id=creator></strong><p id=rights></p><button id=rightsLink onclick="help(4)"></button></footer><dialog id=modal><div id=bodyHelp></div><button class=primary onclick="modal.close()">Cerrar</button></dialog><dialog id=intro></dialog></main>
+<script>
+const $=id=>document.getElementById(id),arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),sum=a=>a.reduce((x,y)=>x+y,0),pct=(x,d=1)=>isFinite(x)?(100*x).toFixed(d)+'%':'—',pad=n=>('0'+n).slice(-2),time=t=>pad(6+Math.floor(t/60))+':'+pad(Math.floor(t%60)),colors=['#0094ad','#e29c00','#2264eb','#b827cd','#eb5f12','#159957','#914d29','#de3857','#344457'],rng=s=>()=>((s=Math.imul(1664525,s)+1013904223>>>0)/4294967296)
+let english=false,T=(a,b)=>english?b:a,names=()=>T(['Recibo','Montacargas','Surtido','Empaque','Embarque','Calidad','Devoluciones','Supervisión','Inventarios'],['Receiving','Forklifts','Picking','Packing','Shipping','Quality','Returns','Supervision','Inventory'])
+const base=[3,3,3,6,4,3,240,8,1,8.7,11,5.6,4.3,3,42,38,180,75,20,0,30,3,0,1,1,20,10,4,1.5,.5,300,4,1,4,55,1,1,1],scenarios=[{}, {0:1,15:20},{25:85,26:40},{3:4,4:3},{22:1},{6:50,7:22,30:65,31:13}]
+let cfg=base.slice(),S,running=true,speed=1,tab=0,who=0,filter=-1,focusCell=-1,level=0,stage=-1,records=[]
+const rf=k=>/^(LPN_RECEIVE|LPN_STAGE|QC_INSPECT|QC_REJECT|QC_RELEASE|QUARANTINE_MOVE|PUTAWAY_CONFIRM|REPLEN_CONFIRM|LOC_VERIFY|ITEM_PICK|SHORT_PICK|TOTE_DROP|PACK_OPEN|PACK_VERIFY|CARTON_CLOSE|LOAD_CARTON|CC_COUNT|RMA_RECEIVE|RMA_GRADE|RMA_RESTOCK|RTV_STAGE|WRONG_LOC)$/.test(k)
+function spot(i){let r=i>>4,b=i%16;return [3+2*b+(b>=8?2:0),4+Math.floor(r/2)*4+r%2*1.35,2.6+Math.floor(r/2)*4+r%2*4]}
+function create(c,seed,fast=false){
+let rnd=rng(seed+10001),demand=rng(seed),slots=arr(160,i=>[1+Math.floor(rnd()*8),...arr(c[33]-1,j=>rnd()<c[34]/100?8:0)]),workers=[],stats=arr(5,()=>[0,0,0,0,0,0,0,0]),s={c,rnd,demand,slots,workers,stats,t:0,next:0,queue:[],pack:[],ship:[],inbound:[],busy:new Set,pieces:0,goodPieces:0,released:0,recent:[],reserved:arr(160,()=>0),done:0,total:0,received:0,log:[],history:[],trend:[],heat:{},fast,fail:0,lead:0,checked:0,miss:0,perfect:0,lines:0,first:0,loads:[[],[],[],[]],doors:[12,12,12],yard:0,belt:0,hold:[],qc:[],reject:0,returns:[],restored:0,truck:c[15],out:c[17],wave:c[20],freq:arr(160,()=>0),age:arr(160,()=>rnd()*300)}
+s.lpn=slots.map((a,i)=>a.map((v,j)=>v?'LPN-'+(10000+i*10+j):''));s.incoming={}
+s.peak=s.initial=sum(slots.map(sum));s.stock=s.initial
+s.event=(p,id,code,item='')=>{if(!fast){
+code=({ASN:'ASN_RECEIPT_OPEN',RECEIVE:'LPN_RECEIVE',QC_TASK:'QC_INSPECT',QUARANTINE:'QUARANTINE_MOVE',PUTAWAY:'PUTAWAY_CONFIRM',REPLENISH:'REPLEN_CONFIRM',ORDER:'ORDER_IN',PICK:'TOTE_DROP',PACK:'CARTON_CLOSE',COUNT:'CC_COUNT',RETURN_TASK:'RMA_RECEIVE',RETURN_QC:'RMA_GRADE',RETURN:'RTV_STAGE',DOWN:'FORKLIFT_DOWN',BATTERY:'BATTERY_SWAP',BELT_DOWN:'CONVEYOR_DOWN',UP:p===4?'CONVEYOR_UP':'FORKLIFT_UP',REWORK:p===3?'PACK_REWORK':'REWORK',RELEASE:s.c[19]?'WAVE_RELEASE':'RELEASE'})[code]||code
+if(id>=0&&rf(code)){let w=s.workers[id];w.scans=(w.scans||0)+1}
+s.log.unshift([time(s.t),p,id,code,item]);if(s.log.length>1600)s.log.pop()}}
+staff(s);s.event(7,-1,'SHIFT_START');for(let j=0;j<4;j++)s.event(4,-1,'TRAILER_ARRIVE_OUT','E'+(j+1));for(let i=0;i<8;i++)order(s);return s}
+function staff(s){
+;[...s.c.slice(1,6),...s.c.slice(35,37),1,s.c[37]].forEach((n,p)=>{let group=s.workers.filter(w=>w.p===p)
+group.forEach((w,i)=>w.retire=i>=n)
+for(let j=group.length;j<n;j++){
+let [x,y]=[[4+j%3*6,31],[19+j,24],[39,3+j*2.25%19],[43,4+j*3.4],[36+(j%4)*6,29],[24,27],[29,27],[51,5],[1.7,3]][p]
+s.workers.push({id:s.workers.length,p,j,x,y,down:0,left:0,total:0,count:0,joined:s.t,job:null,battery:180+j*14})}})}
+function order(s){let r=s.demand(),o={id:++s.total,start:s.t,lane:Math.floor(s.demand()*4),items:arr(1+Math.floor(r*3),()=>{let z=Math.floor(s.demand()**2.5*160);return s.c[22]?(z*73+19)%160:(z%10)*16+15-Math.floor(z/10)})}
+s.lines+=o.items.length;o.pending=o.items.length
+
+s.hold.push(o);s.event(2,-1,'ORDER','P'+o.id)}
+function arrive(s){s.yard++;s.event(0,-1,'TRAILER_ARRIVE');if(!s.doors.some((q,d)=>!q&&!s.workers.some(w=>w.p===0&&w.job?.door===d)))s.event(0,-1,'YARD_WAIT',s.yard)}
+function depart(s,k){let a=s.loads[k];if(!a.length)return
+for(let o of a){s.pieces+=o.items.length;s.done++;let cycle=s.t-o.release;s.lead+=cycle;s.recent.push(cycle);if(s.recent.length>30)s.recent.shift()
+if(!o.damage&&s.t-o.start<=s.c[16]){s.perfect++;s.goodPieces+=o.items.length}if(o.damage){s.returns.push(o);s.event(6,-1,'RMA_ARRIVE','P'+o.id)}}
+s.event(4,-1,'SHIP_CONFIRM','E'+(k+1)+' · '+a.length);a.length=0;s.event(4,-1,'TRAILER_ARRIVE_OUT','E'+(k+1))}
+function assign(s,w){
+let {p,j,x,y}=w,job,route=[],{slots,busy,rnd,c}=s
+if(p===0){
+let door=s.doors.findIndex(n=>n>0);if(door<0||s.inbound.length+s.qc.length>=20)return
+let sku=-1,min=100;for(let i=0;i<160;i++)if(!busy.has(i)&&slots[i].slice(1).includes(0)&&sum(slots[i])<min){min=sum(slots[i]);sku=i}
+if(sku<0)return
+s.doors[door]--;job={sku,last:!s.doors[door],door};busy.add(sku);route=[[4+door*6,32],[3+sku%10*1.7,26]]
+}else if(p===1){
+let sku=slots.findIndex((a,i)=>!busy.has(i)&&a[0]===0&&sum(a)>0),refill=sku>=0
+if(!refill){if(!s.inbound.length)return;sku=s.inbound.shift()}
+busy.add(sku);job={sku,refill};let [xx,,yy]=spot(sku);route=[[37,24],[37,yy],[xx,yy],[37,yy],[37,24]]
+}else if(p===2){
+let batch=[],ids=new Set
+for(let k=0;k<s.queue.length;k++){let a=s.queue[k];if(!slots[a.sku][0]){if(!a.flagged){a.flagged=true;s.event(p,w.id,'SHORT_PICK','SKU-'+(1000+a.sku))}continue}if(!ids.has(a.o.id)&&ids.size>=c[21])continue
+s.reserved[a.sku]--;if(a.wait)s.event(2,w.id,'BACKORDER_RELEASE','P'+a.o.id)
+ids.add(a.o.id);batch.push(a);s.queue.splice(k--,1);slots[a.sku][0]--;if(!slots[a.sku][0]){s.lpn[a.sku][0]="";s.event(2,w.id,'LOC_EMPTY','SKU-'+(1000+a.sku));if(!sum(slots[a.sku]))s.event(2,w.id,'SHORTAGE','SKU-'+(1000+a.sku))}s.stock--;s.freq[a.sku]++}
+if(!batch.length)return
+batch.sort((a,b)=>spot(a.sku)[2]-spot(b.sku)[2]);job={sku:batch[0].sku,batch}
+let side=39;for(let yy of new Set(batch.map(a=>spot(a.sku)[2]))){route.push([side,yy]);let xs=batch.map(a=>spot(a.sku)).filter(v=>v[2]===yy).map(v=>v[0]).sort((a,b)=>side===39?b-a:a-b);for(let xx of xs)route.push([xx,yy]);side=side===39?1.5:39;route.push([side,yy])}
+if(side!==39)route.push([side,24],[39,24]);route.push([41,y])
+}else if(p===3){job=s.pack.shift();if(!job)return;route=[[41,y],[44,y],[44,23],[44,y]]}
+else if(p===4){job=s.ship.shift();if(!job)return;route=[[40,25],[36+job.lane*6,26],[36+job.lane*6,32],[x,26]]}
+else if(p===5){job=s.qc.shift();if(!job)return;route=[[21,27],[25,30]]}
+else if(p===6){job=s.returns.shift();if(!job)return;route=[[31,28],[29,31]]}
+else{job={sku:Math.floor(rnd()*160)};let [xx,,yy]=spot(job.sku);route=p===7?[[54,5],[49,3]]:[[1.7,yy],[xx,yy],[1.7,yy]]}
+if(c[24]&&p===2&&!s.pack.length&&s.queue.length>6)s.event(2,w.id,'LABOR_MOVE')
+w.job=job;w.route=[[x,y],...route,[x,y]]
+let duration=[10,13,p===2?sum(job.batch.map(a=>5.5+.12*(35-spot(a.sku)[0])))*(.78+.22/job.batch.length):0,5.1,3.6,6,16,20,12][p]
+w.total=w.left=Math.ceil(4*duration*(.84+.32*rnd())/(p===1||p===2?c[23]:1)/(c[24]&&p===2&&s.pack.length===0&&s.queue.length>6?1.12:1))/4
+if(!s.fast)s.event(p,w.id,job.refill?'REPLEN_TASK':['ASN','PUTAWAY_TASK','PICK_TASK','PACK_OPEN','LANE_PICK','QC_TASK','RETURN_TASK','CHECK','CC_TASK'][p],'SKU-'+(1000+job.sku))}
+function step(s){
+s.t+=.25;let {c,t}=s
+while(s.next<=t){order(s);s.next+=-Math.log(1-s.demand())*c[0]}
+if(!c[19]||t>=s.wave){if(t>=s.wave)s.wave=t+c[20];if(s.hold.length)s.event(2,-1,'RELEASE',s.hold.length)
+for(let o of s.hold){
+ o.release=t;s.released++
+ let ready=o.items.every(i=>s.slots[i][0]-s.reserved[i]>=o.items.filter(k=>k===i).length)
+ if(ready)s.first++
+ s.event(2,-1,ready?'ORDER_ALLOCATE':'BACKORDER','P'+o.id)
+ for(let sku of o.items){s.queue.push({o,sku,wait:s.reserved[sku]>=s.slots[sku][0]});s.reserved[sku]++}
+}s.hold=[]}
+if(t>=s.truck){arrive(s);s.truck=t+c[15]}
+while(s.yard){let i=s.doors.findIndex((q,d)=>!q&&!s.workers.some(w=>w.p===0&&w.job?.door===d));if(i<0)break;s.doors[i]=12;s.yard--;s.event(0,-1,'DOOR_ASSIGN','R'+(i+1))}
+if(t>=s.out){s.loads.forEach((a,i)=>depart(s,i));s.out=t+c[17]}
+if(s.belt){s.belt-=.25;if(!s.belt)s.event(4,-1,'UP')}else if(s.rnd()<.25/c[30]){s.belt=c[31];s.fail++;s.event(4,-1,'BELT_DOWN')}
+for(let w of s.workers){
+let {p,id}=w,a=s.stats[p]
+if(w.retire&&!w.job)continue
+if(a){a[0]+=.25
+if(p===1&&!w.down){if(c[32]&&t>=w.battery){w.swap=true;w.down=5;w.battery=t+180;s.event(p,id,'BATTERY')}
+else if(s.rnd()<.25/c[6]){w.down=c[7];s.fail++;s.event(p,id,'DOWN')}}
+if(w.down){w.down-=.25;a[1]+=.25;if(w.swap)a[5]+=.25;if(!w.down){w.swap=false;s.event(p,id,'UP')}continue}
+if(s.belt&&(p===3||p===4)){a[1]+=.25;a[6]+=.25;continue}}
+if(!w.job)assign(s,w)
+if(!w.job){if((p===0&&s.doors.some(Boolean))||(p===2&&s.queue.length)){a[1]+=.25;a[6]+=.25}continue}
+if(a)a[2]+=.25
+if((p===1||p===2)&&t%.5===0){let [x,y]=pos(w);if(x<38&&s.workers.filter(q=>(q.p===1||q.p===2)&&q.job&&Math.abs(pos(q)[1]-y)<.65).length>=3){a[7]+=.25;if(t%2===0)s.event(7,id,'CONGESTION');continue}}
+if(!s.fast){let old=pos(w);w.left-=.25;let point=pos(w);w.distance=(w.distance||0)+Math.hypot(point[0]-old[0],point[1]-old[1]);w.active=(w.active||0)+.25}else w.left-=.25
+if(!s.fast&&p<5){let [x,y]=pos(w),k=Math.round(x)+','+Math.round(y);s.heat[k]=(s.heat[k]||0)+1}
+if(w.left>0)continue
+let o=w.job,i=o.sku,v=s.slots[i],units=o.batch?.length||1
+if(p===2)for(let a of o.batch)s.event(2,id,'LOC_VERIFY','SKU-'+(1000+a.sku)+' · P'+a.o.id)
+if(p===3)s.event(3,id,'PACK_VERIFY','P'+o.id)
+if(a){a[3]+=units;let roll=s.rnd()*100;if(roll<[0,0,c[27]+c[8]*(1-c[27]/100),c[28],c[29]][p]){if(p===4){o.damage=true;s.event(4,id,'CARTON_DAMAGE','P'+o.id)}else{if(p===2&&roll<c[27])s.event(p,id,'WRONG_LOC');w.left=w.total;s.event(p,id,'REWORK','SKU-'+(1000+i));continue}}else a[4]+=units}
+if(p===0){s.received++;s.incoming[i]="LPN-"+s.received;s.event(0,id,'RECEIVE','LPN-'+s.received+' · SKU-'+(1000+i));if(!s.doors[o.door]&&!s.workers.some(q=>q!==w&&q.p===0&&q.job?.door===o.door))s.event(0,id,'ASN_RECEIPT_CLOSE','R'+(o.door+1));if(s.rnd()*100<c[25]){s.qc.push(o);s.event(5,-1,'QC_HOLD','SKU-'+(1000+i))}else{s.inbound.push(i);s.event(0,id,'LPN_STAGE','SKU-'+(1000+i))}}
+if(p===5){if(s.rnd()*100<c[26]){s.reject++;delete s.incoming[i];s.busy.delete(i);s.event(p,id,'QC_REJECT');s.event(p,id,'QUARANTINE','SKU-'+(1000+i))}else{s.inbound.push(i);s.event(p,id,'QC_RELEASE','SKU-'+(1000+i))}}
+if(p===1){s.busy.delete(i);if(o.refill){let l=v.findIndex((n,k)=>k&&n);v[0]=v[l];v[l]=0;s.lpn[i][0]=s.lpn[i][l];s.lpn[i][l]=""}else{let l=v.findIndex((n,k)=>k&&!n);o.lpn=s.incoming[i];v[l]=8;s.lpn[i][l]=s.incoming[i];delete s.incoming[i];s.stock+=8;s.age[i]=-t;s.peak=Math.max(s.stock,s.peak)}}
+if(p===2)for(let a of o.batch){s.event(2,id,'ITEM_PICK','P'+a.o.id+' · SKU-'+(1000+a.sku));a.o.sku=a.sku;if(!--a.o.pending)s.pack.push(a.o)}
+if(p===3){s.ship.push(o);s.event(4,-1,'SORT_DIVERT','CJ-'+o.id+' → E'+(o.lane+1))}
+if(p===4){s.loads[o.lane].push(o);if(s.loads[o.lane].length>=c[18])depart(s,o.lane)}
+if(p===6){s.event(6,id,'RETURN_QC');let usable=o.items.filter((sku,j)=>j>0&&s.slots[sku][0]<8&&!s.busy.has(sku));for(let sku of usable){if(s.slots[sku][0]>=8)continue;if(!s.slots[sku][0])s.lpn[sku][0]="RMA-"+o.id+"-"+sku;s.slots[sku][0]++;s.stock++;s.peak=Math.max(s.peak,s.stock);s.restored++;s.event(6,id,'RMA_RESTOCK','SKU-'+(1000+sku))}}
+if(p===8){s.checked++;if(s.rnd()<.02){s.miss++;s.event(p,id,'INV_ADJUST','SKU-'+(1000+i))}}
+w.jobs=(w.jobs||0)+1;w.count+=units;w.job=null;if(p!==0&&p!==5)s.event(p,id,['RECEIVE',o.refill?'REPLENISH':'PUTAWAY','PICK','PACK','LOAD_CARTON','QC','RETURN','CHECK','COUNT'][p],(o.id?'P'+o.id+' · ':'')+'SKU-'+(1000+i)+(p===1?' · '+(o.refill?s.lpn[i][0]:o.lpn):''))
+}
+if(!s.fast)s.history[(t*4)%241]=s.stats.map(a=>a.slice())
+if(!s.fast&&Number.isInteger(t)){
+for(let [code,flag,p] of [['STAGING_FULL',s.inbound.length+s.qc.length>=20,0],['PACK_BACKLOG',s.pack.length>c[4]*2,3],['LANE_FULL',s.ship.length>=c[18],4],['RACK_FULL',s.slots.every(a=>!a.slice(1).includes(0)),1]]){if(flag&&!s[code])s.event(p,-1,code);s[code]=flag}
+if(t%5===0)s.trend.push(metrics(s,true).all.o||0)}
+}
+function metrics(s,rolling=false){
+let prev=rolling&&s.t>60&&s.history[(s.t*4-240)%241],rows=s.stats.map((a,p)=>{let [t,d,b,n,g,swap,wait,jam]=a.map((x,k)=>x-(prev?prev[p][k]:0)),ideal=s.c[9+p];return {t,d,b,n,g,swap,wait,jam,i:n*ideal,e:g*ideal}})
+let all={};for(let k in rows[0])all[k]=sum(rows.map(a=>a[k]))
+for(let a of [...rows,all]){a.load=a.b+a.d;a.a=a.b/a.load;a.p=a.i/(a.b||NaN);a.q=a.e/a.i;a.o=a.e/a.load;a.u=a.load/a.t}
+return {rows,all}}
+function pos(w){if(!w.job)return [w.x,w.y];let r=w.route,k=(1-w.left/w.total)*(r.length-1),i=Math.min(r.length-2,Math.floor(k));return r[i].map((a,j)=>a+(r[i+1][j]-a)*(k-i))}
+function check(s){
+let active=p=>s.workers.filter(w=>w.p===p&&w.job).length
+let picked=s.stats[2][4]+sum(s.workers.map(w=>w.job?.batch?.length||0)),transit=s.inbound.length+s.qc.length+active(5)+s.workers.filter(w=>w.p===1&&w.job&&!w.job.refill).length
+let waiting=new Set([...s.queue.map(a=>a.o),...s.workers.flatMap(w=>w.job?.batch?.map(a=>a.o)||[])])
+if(s.slots.some((a,i)=>a.some((n,k)=>!!n!==!!s.lpn[i][k])))throw Error("LPN")
+if(s.stock!==sum(s.slots.map(sum))||s.initial+s.restored+8*(s.received-s.reject)!==s.stock+8*transit+picked||s.total!==s.done+waiting.size+s.hold.length+s.pack.length+s.ship.length+active(3)+active(4)+s.loads.flat().length)throw Error('Balance')
+return true}
+let ctx=scene.getContext('2d'),W,H,scale,angle=.26,tilt=.74,flat=false,z=1,cx=28,cy=19,hits=[],drag=null
+function resize(){W=scene.clientWidth;H=scene.clientHeight;let d=quality.selectedIndex?+quality.value:Math.min(1.5,devicePixelRatio);scene.width=W*d;scene.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+let tracking=0;function home(){tracking=0;z=1;cx=28;cy=19;angle=flat?0:.26;tilt=flat?Math.PI/2:.74;stage=-1;tour.innerHTML='';focusCell=-1}
+function camera(v){flat=v;home();d3.className=v?'':'on';d2.className=v?'on':''}
+function zoom(f){z=Math.max(.65,Math.min(5,z*f));if(z===1){cx=28;cy=19}}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else if(view.requestFullscreen)view.requestFullscreen();else view.scrollIntoView()}
+function save(file,url){let a=document.createElement('a');a.href=url;a.download=file;a.click()}
+scene.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?.9:1.11)}
+scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);drag=[e.offsetX,e.offsetY,angle,tilt,cx,cy,e.shiftKey||flat||e.button===2]}
+scene.oncontextmenu=e=>e.preventDefault()
+scene.onpointermove=e=>{if(!drag)return;let dx=e.offsetX-drag[0],dy=e.offsetY-drag[1];if(drag[6]){cx=drag[4]-(dx*Math.cos(angle)+dy*Math.sin(angle)/Math.sin(tilt))/scale;cy=drag[5]+(dx*Math.sin(angle)-dy*Math.cos(angle)/Math.sin(tilt))/scale}else{angle=drag[2]+dx*.006;tilt=Math.min(1.48,Math.max(.26,drag[3]+dy*.005))}}
+scene.onpointerup=e=>{if(drag&&Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1])<6){let h=hits.map(a=>[Math.hypot(a[0]-e.offsetX,a[1]-e.offsetY),a[2],a[3]]).sort((a,b)=>a[0]-b[0])[0];if(h&&h[0]<22){if(h[1]>=0){who=h[1];focusCell=-1;show(2)}else locate(-1-h[1],h[2]||0,false)}}drag=null}
+let ABC=['#f6a619','#15baa4','#8a99ac']
+function color(i,l){let n=S.slots[i][l];return !n?'#d3dbe4':[ABC[cfg[22]?(((i+141)*57)%160<50?0:((i+141)*57)%160<90?1:2):i%16>=11?0:i%16>=7?1:2],n>5?'#159c78':n>2?'#ebb944':'#d45748',S.freq[i]>3?'#ed6031':S.freq[i]?'#eeb834':'#99a9bd',S.t+S.age[i]>300?'#d06342':'#38ae9c','#cc9858'][steel.selectedIndex]}
+const wid=w=>['REC','MON','SUR','EMP','EMB','CAL','DEV','SUP','INV'][w.p]+'-'+pad(w.j+1)
+function follow(mode){
+ if(mode===0){camera(false);return}
+ tracking=mode;focusCell=-1;flat=false;d3.className='on';d2.className='';angle=.22;tilt=.91;z=2.65;draw();view.scrollIntoView({block:'start'})
+}
+function onboard(w){
+ const g=ctx,[x,y]=pos(w),target=w.job?w.route[Math.min(w.route.length-1,1+Math.floor((1-w.left/w.total)*(w.route.length-1)))]:[28,15]
+ const yaw=Math.atan2(target[1]-y,target[0]-x),a=Math.cos(yaw),b=Math.sin(yaw),f=W*.57
+ hits=[]
+ g.fillStyle='#ebf3fa';g.fillRect(0,0,W,H);g.fillStyle='#cfd9e0';g.fillRect(0,H*.44,W,H)
+ const faces=[]
+ function face(points,c){
+ let q=points.map(([X,Y,h])=>[(X-x)*a+(Y-y)*b,(Y-y)*a-(X-x)*b,h-1.5]),clip=[]
+ for(let j=0;j<q.length;j++){let u=q[j],v=q[(j+1)%q.length];if(u[0]>=.15)clip.push(u);if((u[0]>=.15)!=(v[0]>=.15))clip.push(u.map((k,i)=>k+(v[i]-k)*(.15-u[0])/(v[0]-u[0])))}
+ if(clip.length<3)return
+ faces.push([sum(clip.map(p=>p[0]))/clip.length,clip.map(([d,l,h])=>[W/2+l*f/d,H*.44-h*f/d]),c])
+ }
+ function crate(X,Y,h,l,d,m,c){
+ let r=X+(X<x?l:0),v=Y+(Y<y?d:0)
+ if(x<X||x>X+l)face([[r,Y,h],[r,Y+d,h],[r,Y+d,h+m],[r,Y,h+m]],c)
+ if(y<Y||y>Y+d)face([[X,v,h],[X+l,v,h],[X+l,v,h+m],[X,v,h+m]],c)
+ if(h+m<1.5)face([[X,Y,h+m],[X+l,Y,h+m],[X+l,Y+d,h+m],[X,Y+d,h+m]],c)
+ }
+ for(let i=0;i<160;i++){let [X,Y]=spot(i);if((X-x)*a+(Y-y)*b< -1.5)continue
+ for(let k=0;k<Math.min(cfg[33],+levels.value);k++){let h=k*.98;crate(X-.96,Y-.53,h,1.92,1.06,.12,'#ea8c29');if(S.slots[i][k])crate(X-.8,Y-.45,h+.12,1.6,.9,.78,color(i,k))}
+ for(let dx of [-.95,.86])crate(X+dx,Y-.54,0,.1,1.08,Math.min(cfg[33],+levels.value),'#19558f')}
+ for(let i=0;i<6;i++)crate(42,3.5+i*3.45,0,2.2,1,1,'#ba9ed1')
+ for(let i=0;i<7;i++)crate((i<3?4+i*6:36+(i-3)*5.75)-1.4,34,0,2.8,4,2.7,i<3?colors[0]:colors[4])
+ for(let o of S.workers){if(o===w||o.retire)continue;let [X,Y]=pos(o);crate(X-.2,Y-.2,0,.4,.4,1.42,colors[o.p]);if(o.p===1)crate(X-.6,Y-.45,0,1.2,.9,.68,'#f3ad10')}
+ for(let [_,points,c] of faces.sort((p,q)=>q[0]-p[0])){g.beginPath();for(let point of points)g.lineTo(...point);g.closePath();g.fillStyle=c;g.fill();g.strokeStyle='#162f4b44';g.lineWidth=.6;g.stroke()}
+ g.fillStyle='#10334e';g.fillRect(0,H-40,W,40);g.textAlign='left';g.font='bold 14px Arial';g.fillStyle='white';g.fillText(wid(w)+' · '+names()[w.p]+' · '+(w.down?T('Paro','Stopped'):w.job?'SKU-'+(1000+w.job.sku):T('Espera','Waiting')),14,H-20)
+}
+function draw(){
+if(tracking===2)return onboard(S.workers[who])
+if(tracking===1)[cx,cy]=pos(S.workers[who])
+
+let g=ctx,A=Math.cos(angle),B=Math.sin(angle),C=Math.sin(tilt),D=Math.cos(tilt),a=Math.abs(A),b=Math.abs(B)
+scale=z*Math.min(W/(59*a+42*b),H/((59*b+42*a)*C+7*D))
+let u=scale,P=(x,y,h=0)=>[W/2+((x-cx)*A-(y-cy)*B)*u,H/2+(((x-cx)*B+(y-cy)*A)*C-(h-1.6)*D)*u]
+function poly(q,c){g.beginPath();g.moveTo(...q[0]);for(let i=1;i<q.length;i++)g.lineTo(...q[i]);g.closePath();g.fillStyle=c;g.fill()}
+function rect(x,y,w,d,c,h=0){poly([P(x,y,h),P(x+w,y,h),P(x+w,y+d,h),P(x,y+d,h)],c)}
+function box(x,y,h,w,d,m,c){
+let r=x+(B>=0?w:0),s=y+(A>=0?d:0)
+if(!flat){let X=[P(r,y,h),P(r,y+d,h),P(r,y+d,h+m),P(r,y,h+m)],Y=[P(x,s,h),P(x+w,s,h),P(x+w,s,h+m),P(x,s,h+m)]
+poly(X,c);poly(X,'#0b1c3660');poly(Y,c);poly(Y,'#081c352d')}
+rect(x,y,w,d,c,h+m)}
+function tag(str,x,y,h=0,c='#213547',size=.62,bg=''){let [l,k]=P(x,y,h),f=Math.max(7,Math.min(16,size*u));g.font='bold '+f+'px Arial';g.textAlign='center';g.textBaseline='middle';if(bg){let w=g.measureText(str).width;g.fillStyle=bg;g.fillRect(l-w/2-4,k-f*.74,w+8,f*1.48)}g.fillStyle=c;g.fillText(str,l,k)}
+function dot(x,y,h,r,c){g.beginPath();g.arc(...P(x,y,h),r*u,0,7);g.fillStyle=c;g.fill()}
+g.fillStyle=view.classList.contains('demo')?'#b9c6ce':'#d3dce5';g.fillRect(0,0,W,H);hits=[]
+box(-.65,-.65,-.55,57.3,35.3,.55,'#3d5268');rect(0,0,56,34,'#f3f6f9')
+rect(-.6,34.5,57,5.8,'#616973')
+for(let i=0;i<7;i++){let x=i<3?4+6*i:36+(i-3)*5.75;for(let k of [-2,2])rect(x+k,34.6,.11,5.6,'#fff')}
+tag(T('PATIO DE ESPERA','TRUCK YARD'),25,38.7,0,'white',.75)
+if(!flat&&A>0){box(0,-.5,0,56,.42,5.2,'#f7fafc');box(0,-.45,0,56,.5,1,'#125491');for(let i=0;i<56;i++)box(i,-.08,1,.045,.05,4.2,'#d1d6da')}
+if(!flat&&B>0){box(-.5,0,0,.42,34,5.2,'#e9eef3');for(let i=0;i<34;i++)box(-.08,i,0,.05,.05,5.2,'#cdd3dc')}
+for(let i=0;i<6;i++){rect(0,1.52+4*i,36,2.15,i%2?'#e6edf4':'#e0e8f2');tag('P'+(i+1),.8,2.6+i*4)}
+let zones=[[0,26,22,8,'#def0f7','RECIBO',0],[22,26,7,8,'#def3e9','CALIDAD',5],[29,26,4,8,'#f4e7dd','DEV.',6],[33,26,23,8,'#fcebdc','EMBARQUE',4],[41,0,5,25,'#f0e4f8','EMPAQUE',3],[47,0,9,8,'#f8e3ea','CONTROL',7],[22,23,10,3,'#f5f0dc','BATERÍAS',1],[36,23,5,3,'#e1ebfb','CARROS',2]]
+for(let [x,y,w,d,c,l,p] of zones){rect(x,y,w,d,c);if(labels.selectedIndex!==2)tag(T(l,['RECEIVING','BATTERIES','CARTS','PACKING','SHIPPING','QUALITY','RTN','CONTROL'][p]),x+w/2,y+.54,0,colors[p])}
+rect(46,2,.55,24,'#405269');rect(33,25,23,.55,'#405269')
+for(let j=0;j<4;j++){rect(33.2+j*5.75,26.9,5.3,6.8,'#f5f0e9');tag(T(['Norte','Exprés','LTL','MTY'],['North','Express','LTL','MTY'])[j],36+j*5.75,32.3)}
+for(let i=0;i<20;i++){let x=2+i%10*2,y=28+Math.floor(i/10)*2;rect(x,y,1,1,'#92b0c4');rect(x+.08,y+.08,.84,.84,'#e9f3fa');if(i<S.inbound.length)box(x,y,0,1,1,.8,ABC[i%3])}
+if(stage>=0){let [,x,y]=steps[stage];rect(x-6,y-3,12,6,'#ffce3459')}
+if(heat.checked)for(let k in S.heat){let [x,y]=k.split(',').map(Number);dot(x,y,0,.8,'rgba(250,74,0,'+Math.min(.8,.06*S.heat[k])+')')}
+let objects=[],add=(x,y,f)=>objects.push([x*B+y*A,f])
+for(let i=0;i<4;i++){let x=36+i*5.75;rect(x-.5,25,1,7,'#394d61');for(let j=0;j<20;j++)rect(x-.45,25+j*.35,.9,.043,'#95a5b5')}
+for(let i=0;i<6;i++){box(22+i*1.6,24,0,.5,.5,1,'#263446');}
+for(let i=0;i<7;i++){let x=i<3?4+i*6:36+(i-3)*5.75,c=i<3?colors[0]:colors[4],n=i<3?S.doors[i]:S.loads[i-3].length
+if(!flat){for(let k of [-1.6,1.4])box(x+k,33.9,0,.22,.26,2.8,c);box(x-1.6,33.9,2.8,3.22,.26,.22,c);tag((i<3?'R'+(i+1):'E'+(i-2)),x,34,3.6,'white',.8,c)}
+rect(x-1.5,33.9,3,.9,c);tag((i<3?'R'+(i+1):'E'+(i-2)),x,34.3,.05,'white')
+if(i>=3||n)add(x,36,()=>{box(x-1.35,35,0,2.7,3.7,1.65,flat?'#fafcff':c);box(x-1.2,38.7,0,2.4,1,1.45,c);if(!flat){box(x-.99,39.69,.68,2,.05,.5,'#162032');box(x-1.18,39.7,.14,2.36,.08,.2,'#dedfe0');for(let k of [-1,1])dot(x+k,39.53,.16,.24,'#202735');rect(x-1.35,37.9,2.7,.55,'#e1e6ea',1.67);return}rect(x-.9,39,1.8,.32,'#354655',1.26);tag('TR-'+(3101+i),x,36,1.7);tag(n+'/'+(i<3?12:cfg[18]),x,37.3,1.7,c)})}
+for(let i=0;i<6;i++){let y=3.5+i*3.45;add(43,y,()=>{box(42,y,0,2.2,1,.95,'#ba9ed1');box(42.15,y,.95,.6,.32,.45,'#38536e');tag('M'+(i+1),43.5,y+.5,1.1)})}
+for(let i=0;i<Math.min(16,S.ship.length);i++)box(34+i*1.32,24.8,0,.9,.85,.58,'#c88743')
+tag('QC '+S.reject,25.5,31,.2,'#aa2a32',.7,'#fecbd2')
+let L=Math.min(+levels.value,cfg[33])
+for(let i=0;i<160;i++){let [x,y]=spot(i);rect(x-.91,y-.5,2,1.25,'#20385326')
+add(x,y,()=>{let col=focusCell===i?'#ff2365':'#064691'
+for(let l=flat?L-1:0;l<L;l++){let h=l*.98
+if(flat){for(let k=0;k<L;k++)rect(x-.9,y+.47-(k+1)*.95/L,1.78,.86/L,color(i,k));break}
+box(x-.96,y-.53,h,1.92,1.06,.11,'#ef8428')
+if(S.slots[i][l]){let c=color(i,l);box(x-.79,y-.43,h+.12,1.48,.81,.67,c);rect(x-.06,y-.43,.12,.86,'#ffffff72',h+.795)}
+}
+if(!flat)for(let dx of [-.96,.83])box(x+dx,y+(A>=0?.45:-.53),0,.135,.135,L*.98,col)
+for(let k=0;k<L;k++)hits.push([...P(x,flat?y+.47-(k+.5)*.95/L:y,flat?0:k*.98+.54),-i-1,k])
+})}
+for(let w of S.workers){if(w.retire&&!w.job)continue;let [x,y]=pos(w),c=w.down?'#dc243f':colors[w.p]
+if(presence.checked)dot(x,y,0,2,'#fffbb480')
+add(x,y,()=>{dot(x+.1,y+.08,0,.49,'#0d1d3533')
+if(w.p===1){box(x-.69,y-.39,.12,1.38,.8,.57,'#f8b418');box(x+.52,y-.43,0,.13,.86,1.7,'#36485d');for(let a of [-.42,.42])dot(x+a,y+.37,.2,.2,'#263549');if(w.job)box(x+.69,y-.37,.3,.67,.74,.65,'#c88e50')}
+else{for(let a of [-1,1])box(x+a*.14-.06,y+(w.job?.11:0)*a*Math.sin(S.t*8),0,.13,.22,.57,'#27415c')}
+box(x-.24,y-.18,.55,.48,.36,.56,c);dot(x,y,1.31,.21,'#c4895f');dot(x,y,1.46,.235,c)
+if(flat)dot(x+.2,y-.2,1.51,.1,'white')
+hits.push([...P(x,y,1),w.id])
+})}
+objects.sort((a,b)=>a[0]-b[0]).forEach(o=>o[1]())
+for(let w of S.workers){if(w.retire&&!w.job)continue;let [x,y]=pos(w);if(w.down||labels.selectedIndex===1||((tab===2||stage>=0)&&who===w.id)||(labels.selectedIndex===0&&w.job&&w.left<=.5))tag(wid(w)+(w.down?' !':w.job?' · '+(1000+w.job.sku):''),x,y,2.35,'white',.74,w.down?'#bb2030':colors[w.p])}
+function alertAt(msg,x,y,h){let [l,k]=P(x,y,h);g.font='bold '+Math.min(17,Math.max(11,u*.84))+'px Arial';let w=g.measureText(msg).width+16;l=Math.max(w/2+4,Math.min(W-w/2-4,l));g.fillStyle='white';g.strokeStyle='#c42c32';g.lineWidth=2;g.beginPath();g.roundRect(l-w/2,k-12,w,24,5);g.fill();g.stroke();g.fillStyle='#182636';g.fillText(msg,l,k)}
+for(let w of S.workers)if(w.down)alertAt(T('Montacargas en paro','Forklift stopped'),...pos(w),4.6)
+if(!flat&&labels.selectedIndex!==2)for(let i=0;i<6;i++)tag('P'+(i+1),35.4,2.6+i*4,3.85,'white',.56,'#164e87')
+if(S.belt)alertAt(T('Banda detenida','Belt stopped'),41,25,3)
+for(let k=0;k<6;k++)if(S.workers.filter(w=>w.job&&w.p<3&&Math.abs(pos(w)[1]-2.6-k*4)<.65&&pos(w)[0]<38).length>=3)alertAt(T('Congestión · Pasillo ','Congestion · Aisle ')+(k+1),32,2.6+k*4,4.8)
+if(focusCell>=0){let [x,y]=spot(focusCell);tag('SKU-'+(1000+focusCell)+' · N'+(level+1),x,y,L+1,'white',.9,'#be174f')}
+scene.style.filter='brightness('+((+light.value||(.84+.19*Math.sin(S.t/230)))*bright.value/100)+')'}
+function locate(i,l,scroll=true){tracking=0;focusCell=i;level=l;if(+levels.value<=l)levels.value=String(l+1);let [x,y]=spot(i);cx=x;cy=y;z=2.4;who=S.workers.find(w=>w.p===8).id;show(2);if(scroll)view.scrollIntoView({behavior:'smooth'})}
+function demo(v){if(v&&S.t>=480)reset();if(v)running=true;view.classList.toggle('demo',v);document.body.style.overflow=v?'hidden':'';camera(false);resize();if(v)cam(0);refresh()}
+function cam(i){[cx,cy,z,angle,tilt]=[[27,18,W<H?1.88:1.09,.29,.59],[20,11,2.5,.25,.55],[24,14,3.4,1.26,.42],[12,30,2.4,.19,.62],[43,13,2.35,.48,.71],[44,31,2.2,.24,.62],[28,19,1,.23,.79]][i];[...cams.children].forEach((b,k)=>b.className=k===i?'on':'')}
+function toggle(){if(S.t>=480)return reset();running=!running;refresh()}
+function rate(n){speed=n;speeds.innerHTML=[1,2,5,15].map(k=>'<button class="'+(k===n?'on':'')+'" onclick="rate('+k+')">'+k+'×</button>').join('')}
+const presets=()=>T(['Operación base','Temporada alta · Buen Fin','Proveedor con defectos','Ausentismo','Ubicación aleatoria sin ABC','Mantenimiento deficiente','Mis parámetros'],['Baseline','Peak season','Supplier defects','Absenteeism','Random slotting','Poor maintenance','My settings'])
+function preset(){cfg=Object.assign(base.slice(),scenarios[scenario.selectedIndex]);reset()}
+function reset(){filter=-1;level=0;credit=0;S=create(cfg,cfg[14]);running=true;who=0;home();makeRacks();show(tab);refresh()}
+function show(n){if(n!==2&&tracking)home();tab=n;tabs.innerHTML=T(['OEE','Parámetros','Detalle','Bitácora'],['OEE','Parameters','Details','Event log']).map((a,i)=>'<button class="'+(i===n?'on':'')+'" onclick="show('+i+')">'+a+'</button>').join('')
+panel.innerHTML=n===1?params():n===2?'<div class="row soft"><button onclick="follow(1)">'+T('Seguir','Follow')+'</button><button onclick="follow(2)">'+T('Ver a bordo','Onboard view')+'</button><button onclick="follow(0)">'+T('Vista general','Overview')+'</button></div><div class=row>'+S.workers.filter(w=>!w.retire).map(w=>'<button onclick="who='+w.id+';focusCell=-1;show(2)" class="'+(who===w.id?'on':'')+'">'+wid(w)+'</button>').join('')+'</div><div id=live></div>':n===3?'<select onchange="filter=+this.value;refresh()">'+[T('Todos','All'),...names(),'RF',T('Alertas','Alerts')].map((v,i)=>'<option value="'+(i-1)+'" '+(filter===i-1?'selected':'')+'>'+v+'</option>').join('')+'</select><div id=live></div>':'<div id=live></div>';panel.scrollTop=0;refresh()}
+function params(){
+let labelsP=T('Intervalo de pedidos (min)|Recibo|Montacargas|Surtido|Empaque|Embarque|MTBF montacargas|MTTR montacargas|Artículo incorrecto %|Recibo|Montacargas|Surtido|Empaque|Embarque|Semilla|Llegada de tráiler (min)|Promesa (min)|Salida programada (min)|Cajas por tráiler|Liberación por olas|Minutos entre olas|Pedidos por carrito|Ubicación aleatoria|Velocidad de traslado|Apoyo de empaque a surtido|Inspección %|Rechazo %|Escaneo erróneo %|Defecto en empaque %|Daño de carga %|MTBF banda|MTTR banda|Cambio de batería|Niveles|Reserva inicial %|Calidad|Devoluciones|Inventarios','Order interval (min)|Receiving|Forklifts|Picking|Packing|Shipping|Forklift MTBF|Forklift MTTR|Wrong item %|Receiving|Forklifts|Picking|Packing|Shipping|Seed|Truck interval|Service target|Departure interval|Truck capacity|Waves|Wave interval|Orders per cart|Random slotting|Travel speed|Packing support|Inspection %|Reject %|Scan error %|Packing defects %|Damage %|Belt MTBF|Belt MTTR|Battery change|Levels|Initial reserve %|Quality|Returns|Inventory').split('|')
+return '<div class=row>'+T(['+ Tráiler','+ 20 pedidos','Averiar montacargas','Detener banda'],['+ Truck','+ 20 orders','Forklift failure','Stop belt']).map((x,i)=>'<button onclick="inject('+i+')">'+x+'</button>').join('')+'</div><b id=feedback></b>'+[[T('Demanda y servicio','Demand and service'),0,15,16,17,18],[T('Personal','Staff'),1,35,2,3,4,5,37,36],[T('Método','Method'),19,20,21,22,23,24],[T('Calidad','Quality'),25,26,27,8,28,29],[T('Equipos · minutos','Equipment · minutes'),6,7,30,31,32],[T('Estándar en min por unidad · reinicia el turno','Standard min per unit · restarts shift'),9,10,11,12,13],[T('Reinician el turno','Restart shift'),33,34,14]].map(([title,...ids])=>'<h3 class=soft>'+title+'</h3>'+ids.map(i=>{let bool=[19,22,24,32].includes(i),percent=[8,25,26,27,28,29,34].includes(i),max=({1:6,2:8,3:12,4:6,5:8,35:4,36:4,37:4,21:8,23:3,33:4,14:999999})[i]||(percent?100:1500),min=percent?0:i===33?2:i===23||i===0||i>=9&&i<=13?.25:1;return '<label class=between>'+labelsP[i]+'<input '+(bool?'type=checkbox '+(cfg[i]?'checked':''):'type=number min='+min+' max='+max+' step='+(percent?.1:min===.25?.05:1)+' value='+cfg[i])+' onchange="change('+i+',this)"></label>'}).join('')).join('')}
+function change(i,e){if(e.type==='number'&&!e.value){e.value=cfg[i];return}cfg[i]=e.type==='checkbox'?+e.checked:Math.max(+e.min,Math.min(+e.max,e.step==='1'?Math.round(+e.value):+e.value));e.value=cfg[i];scenario.selectedIndex=6;if([9,10,11,12,13,14,33,34].includes(i))reset();else{staff(S);if(i===15)S.truck=S.t+cfg[i];if(i===17)S.out=S.t+cfg[i];if(i===20)S.wave=S.t+cfg[i];refresh()}}
+function inject(n){if(S.t>=480)reset();if(n===0)arrive(S);if(n===1)arr(20,()=>order(S));if(n===2){let w=S.workers.find(w=>w.p===1&&!w.down&&!w.retire);if(w){w.down=cfg[7];S.fail++;S.event(1,w.id,'DOWN')}}if(n===3){S.belt=cfg[31];S.fail++;S.event(4,-1,'BELT_DOWN')}feedback.textContent=time(S.t)+' · '+S.log[0][3];refresh()}
+function ring(values,size=122){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 120 120">'+values.map((x,i)=>[0,1].map(j=>'<circle cx="60" cy="60" r="'+(54-13*i)+'" fill="none" stroke="'+(j?(values.length===1?'#ffa900':['#217ae0','#ff752c','#00a88c'][i]):'#e3ebf1')+'" stroke-width="10" pathLength="100" stroke-dasharray="'+(j?Math.min(100,100*x||0):100)+' 100" transform="rotate(-90 60 60)"/>').join('')).join('')+'</svg>'}
+const tile=(l,v,s='')=>'<div class=tile><strong>'+v+'</strong><small>'+l+'<br>'+s+'</small></div>',swatch=(c,t)=>'<span><i style="background:'+c+'"></i>'+t+'</span>'
+function logList(items){return items.slice(0,45).map(([t,p,id,k,m])=>'<div class=soft>'+swatch(colors[p],t)+' · <b>'+k+'</b><br>'+describe(k)+'<br><small>'+(id<0?'WMS':(rf(k)?'RF · ':'WMS · ')+wid(S.workers[id]))+' · '+m+'</small></div>').join('')||'—'}
+function refresh(){
+let s=S,{all:a,rows}=metrics(s),roll=metrics(s,true),r=roll.all,n=names(),b=roll.rows.reduce((m,x,i)=>x.u>roll.rows[m].u?i:m,0)
+pause.textContent=s.t===480?T('Nuevo turno','New shift'):running?T('Ⅱ Pausa','Ⅱ Pause'):T('▶ Continuar','▶ Resume')
+note.innerHTML='<b>'+presets()[scenario.selectedIndex]+'</b>　'+T(['Compare los ciclos y el servicio durante un turno regular.','Mayor demanda y frecuencia de recibo.','Más inspecciones y rechazos en recibo.','Dos surtidores y un empacador menos.','Los artículos de mayor demanda se dispersan.','Más interrupciones y reparaciones largas.','Configuración personalizada.'],['Regular shift','Higher demand','More inspections','Reduced staff','Random storage','Frequent failures','Custom configuration'])[scenario.selectedIndex]+'　<b>'+time(s.t)+' · '+(s.t/60).toFixed(1)+' / 8 h</b>'
+clock.innerHTML=time(s.t)+'<br>'+pct(r.o,0)
+hudInfo.innerHTML='<div><b>'+time(s.t)+'</b><br><small>'+T('Hora ','Hour ')+(s.t/60).toFixed(1)+'</small></div>'+ring([r.o],43)+'<div><b>'+pct(r.o,0)+'</b><br><small>OEE · 60 min</small></div>'
+if(tab===0)live.innerHTML='<div class=row>'+ring([a.a,a.p,a.q])+'<div style="flex:1"><b style="font-size:37px">'+pct(a.o)+'</b><br>'+T('OEE del CEDIS','Warehouse OEE')+'<p class=muted>'+T('Turno · Utilización ','Shift · Utilization ')+pct(a.u,0)+'<br>TEEP '+pct(a.o*a.u)+'</p></div></div><div class=tiles>'+[a.a,a.p,a.q].map((v,i)=>tile(swatch(['#217ae0','#ff752c','#00a88c'][i],T(['Disponibilidad','Rendimiento','Calidad'],['Availability','Performance','Quality'])[i]),pct(v))).join('')+'</div><table><tr><th>'+T('Proceso','Process')+'</th><th>A</th><th>P</th><th>Q</th><th>OEE</th><th>Util.</th></tr>'+rows.map((x,i)=>'<tr><td>'+swatch(colors[i],n[i])+'</td>'+[x.a,x.p,x.q,x.o,x.u].map((v,j)=>'<td style="'+(v<.8&&j<4?'color:#b31f31;':'')+(j===3?'font-weight:bold':'')+'">'+pct(v,0)+'</td>').join('')+'</tr>').join('')+'</table><small>'+T('Rojo indica menos de 80 %. Un valor superior a 100 % sugiere revisar el estándar.','Red below 80%. Review standards above 100%.')+'</small><div class=notice>'+T('Posible restricción · 60 min','Potential constraint · 60 min')+'<br><b>'+n[b]+' · '+pct(roll.rows[b].u,0)+' '+T('de utilización','utilization')+'</b></div><div class=soft><b>'+T('Ciclo real e ideal · min/unidad','Actual vs ideal cycle · min/unit')+'</b>'+rows.map((x,i)=>'<div class=between>'+n[i]+' ('+x.n+')<b>'+(x.n?(x.b/x.n).toFixed(1):'—')+' / '+cfg[9+i]+'</b></div>').join('')+'</div>'
+if(tab===2){let w=s.workers[who];let reason=T(['Descarga en el primer andén con tarimas.','Prioriza caras vacías y luego acomoda la reserva.','Recorre los pasillos en S y agrupa las líneas disponibles de hasta '+cfg[21]+' pedidos.','Espera pedidos con todas sus líneas.','Carga según el carril asignado.','Evalúa tarimas seleccionadas por muestreo.','Revisa pedidos dañados.','Vigila colas y excepciones.','Cuenta una cara elegida al azar.'],['Unloads the first available dock.','Replenishes empty faces before putaway.','Follows an S route for up to '+cfg[21]+' orders per cart.','Waits for completed orders.','Loads by assigned lane.','Checks sampled pallets.','Inspects damaged orders.','Monitors queues and exceptions.','Counts a random pick face.'])[w.p];live.innerHTML='<div class=tiles>'+tile(T('Escaneos','Scans'),w.scans||0)+tile(T('Tareas','Tasks'),w.jobs||0)+tile(T('Ocupación','Busy'),pct((w.active||0)/(s.t-w.joined),0))+'</div><p>'+T('Distancia en celdas','Distance in cells')+' · '+Math.round(w.distance||0)+'</p><p class=soft>'+reason+'</p>'+'<div class=notice><b>'+wid(w)+' · '+n[w.p]+'</b><br>'+(w.down?T('Reparación','Repair')+' '+w.down+' min':w.job?'SKU-'+(1000+w.job.sku)+' · '+w.left.toFixed(1)+' min':T('En espera','Waiting'))+(w.job?.lane!=null?' · CJ-'+w.job.id+' → E'+(w.job.lane+1):'')+' · '+w.count+' '+T('terminados','completed')+(w.job?.batch?'<br>'+T('Carrito','Cart')+' · '+w.job.batch.map(a=>'P'+a.o.id).join(', '):'')+'</div>'+(focusCell>=0?'SKU-'+(1000+focusCell)+' · N'+(level+1)+' · '+s.slots[focusCell][level]+'/8 · '+(s.lpn[focusCell][level]||T('Vacía','Empty'))+'<br>'+T('Líneas pendientes','Pending lines')+' · '+s.reserved[focusCell]+'<br>'+T('Surtidas','Picked')+' · '+s.freq[focusCell]+'<h3>'+T('Historial del SKU','SKU history')+'</h3>'+logList(s.log.filter(l=>String(l[4]).includes('SKU-'+(1000+focusCell)))):'')+'<h3>'+T('Últimos escaneos RF','Recent RF scans')+'</h3>'+logList(s.log.filter(l=>l[2]===who&&rf(l[3])))}
+if(tab===3)live.innerHTML=logList(s.log.filter(l=>filter===-1||filter===l[1]||filter===7&&/WAIT|DOWN|CONGESTION|BACKLOG|FULL|SHORTAGE/.test(l[3])||filter===9&&l[2]>=0&&rf(l[3])||filter===10&&/DOWN|WAIT|REWORK|CONGESTION|QUARANTINE|BACKLOG|FULL|SHORTAGE|WRONG|DAMAGE/.test(l[3])))
+let m=period.selectedIndex?a:r
+$('scope').textContent=T('Los indicadores resumen el turno. El selector cambia las barras de pérdidas. Cada minuto-persona representa un minuto de un trabajador de los cinco procesos.','KPIs summarize the shift. The selector changes the loss bars. A person-minute represents one minute from one worker across the five processes.')
+kpis.innerHTML=[s.done,s.total-s.done,s.done?(sum(s.recent)/s.recent.length).toFixed(1)+' min':'—',s.t?Math.round(s.stats[2][4]*60/s.t):0,pct(s.perfect/s.done),pct(1-s.miss/s.checked),pct(s.first/s.released),s.doors.filter((q,d)=>q||s.workers.some(w=>w.p===0&&w.job?.door===d)).length+'/3 · '+s.loads.length+'/4',s.fail].map((v,i)=>tile(T(['Embarcados','Abiertos','Ciclo · últimos 30','Líneas/h','Pedido perfecto','Exactitud IRA','Surtido inicial','Andenes activos','Averías'],['Shipped','Open','Cycle · last 30','Lines/h','Perfect order','IRA','Fill rate','Active docks','Failures'])[i],v,[s.total+' '+T('recibidos','received'),s.queue.length+' '+T('líneas en cola','queued lines'),'',cfg[3]+' '+n[2],'',s.checked+' '+T('conteos','counts'),'',s.yard+' '+T('en patio','in yard'),''][i])).join('')
+loss.innerHTML=[m.t,m.t-m.load,m.d-m.swap-m.wait,m.swap,m.wait,m.jam,m.b-m.jam-m.i,m.i-m.e,m.e].map((v,i)=>'<div class=between>'+T(['Tiempo planificado','Sin demanda','Averías','Cambio de batería','Espera de recurso','Congestión','Ritmo y traslados','Errores y retrabajo','Tiempo efectivo'],['Scheduled time','No demand','Breakdowns','Battery swap','Resource wait','Congestion','Pace and travel','Errors and rework','Effective time'])[i]+'<b>'+v.toFixed(1)+' min · '+(v/60).toFixed(2)+' h · '+pct(v/m.t)+'</b></div><div class=bar><div style="background:'+['#264662','#a2b0bf','#247cd2','#247cd2','#247cd2','#f59535','#f59535','#00a990','#087858'][i]+';width:'+Math.max(0,Math.min(100,100*v/m.t||0))+'%"></div></div>').join('')+'<small>'+T('Un saldo negativo indica que los ciclos ideales exceden el tiempo medido en la ventana.','Negative time means ideal cycle allowances exceed measured time in the selected period.')+'</small>'
+chart.innerHTML='<svg viewBox="0 0 360 170" width="100%">'+[0,50,100].map(v=>'<path d="M35 '+(145-v*1.23)+'h320" stroke="#dfe7ef"/><text x="1" y="'+(149-v*1.23)+'" font-size="11">'+v+'%</text>').join('')+'<polyline fill="none" stroke="#0872bc" stroke-width="2.6" points="'+s.trend.map((v,i)=>(35+(i+1)*320/96)+','+Math.max(2,145-v*123)).join(' ')+'"/><text x="34" y="165" font-size="12">06:00</text><text x="320" y="165" font-size="12">14:00</text></svg>'
+legend.innerHTML=[ABC.map((c,i)=>swatch(c,'ABC'[i])).join(' '),swatch('#159c78','6–8')+swatch('#ebb944','3–5')+swatch('#d45748','1–2'),swatch('#ed6031','4+')+swatch('#eeb834','1–3')+swatch('#99a9bd','0'),swatch('#d06342','> 300 min')+swatch('#38ae9c','≤ 300 min'),swatch('#cc9858',T('Cartón','Cardboard'))][steel.selectedIndex]+swatch('#d3dbe4',T('Vacía','Empty'))
+for(let el of racks.querySelectorAll('button')){let i=+el.dataset.i,l=+el.dataset.l;el.style.background=color(i,l);el.title='SKU-'+(1000+i)+' · N'+(l+1)+' · '+(s.lpn[i][l]||'—')+' · '+s.slots[i][l]+'/8'}
+oweDetails.textContent='OWE · '+T('Espacio × rotación diaria × calidad','Space × daily turnover × quality')+' · '+pct(s.peak/(1280*cfg[33]))+' × '+pct(s.pieces*1440/(s.peak*s.t))+' × '+pct(s.goodPieces/s.pieces)+' · '+T('Sin embarques no se estima la calidad. El indicador puede fluctuar al inicio. ','Quality requires shipments. Early estimates can fluctuate. ')+T('Ocupación máxima ','Peak occupancy ')+pct(s.peak/(1280*cfg[33]))+T(' · Rotación diaria ',' · Daily turnover ')+pct(s.pieces*1440/(s.peak*s.t))+T(' · Piezas perfectas ',' · Perfect units ')+s.goodPieces+'/'+s.pieces+T(' · En espera de liberación ',' · Awaiting release ')+s.hold.length+T(' · En empaque ',' · Packing queue ')+s.pack.length
+selected.textContent=(focusCell>=0?'SKU-'+(1000+focusCell)+' · N'+(level+1)+' · '+s.slots[focusCell][level]+'/8　':'')+T('Inventario ','Inventory ')+s.stock+' / '+1280*cfg[33]+'　OWE* '+pct(s.pieces?s.goodPieces*1440/(1280*cfg[33]*s.t):NaN,2)
+}
+function makeRacks(){racks.innerHTML=arr(10,r=>'<div class=rack><b>H'+pad(r+1)+'</b>'+arr(cfg[33],k=>arr(16,j=>'<button data-i="'+(r*16+j)+'" data-l="'+(cfg[33]-1-k)+'" onclick="locate(+this.dataset.i,+this.dataset.l)"></button>').join('')).join('')+'</div>').join('');legend.innerHTML=ABC.map((c,i)=>swatch(c,'ABC'[i])).join(' ')+swatch('#d3dbe4',T('Vacía','Empty'))}
+function resultHeaders(){return T(['Escenario','Pedidos','Embarcados','Ciclo (min)','Líneas/h','OEE','Disponibilidad','Rendimiento','Calidad','Perfectos','Fallas','Δ embarques vs. base'],['Scenario','Orders','Shipped','Cycle (min)','Lines/h','OEE','Availability','Performance','Quality','Perfect','Failures','Δ shipped vs. baseline'])}
+function experimentNote(){return T('Media ± margen del IC 95 % con t de Student. ▲ y ▼ indican diferencias pareadas que excluyen cero frente a la base. ≈ indica un resultado no concluyente. Sin ajuste por comparaciones múltiples. Cada réplica comparte los sorteos de demanda entre escenarios. Balances verificados.','Mean ± 95% Student t confidence margin. ▲ and ▼ indicate paired intervals excluding zero versus baseline. ≈ means inconclusive. No multiple comparison adjustment. Each replication shares demand draws across scenarios. Balances verified.')}
+function interval(xs,percent=false,comparison=false){
+ const n=xs.length,mean=sum(xs)/n
+ if(!Number.isFinite(mean))return '—'
+ const half=({5:2.776,10:2.262,20:2.093,30:2.045})[n]*Math.sqrt(sum(xs.map(x=>(x-mean)**2))/(n*(n-1)))
+ if(comparison)return mean>half?'▲':mean< -half?'▼':'≈'
+ return (percent?pct(mean):mean.toFixed(1))+' ± '+(half*(percent?100:1)).toFixed(1)
+}
+async function experiment(){
+ const N=+reps.value,params=cfg.slice(),indices=arr(7,i=>i).filter(i=>$('opt'+i).checked),button=$('runBatch')
+ if(button.disabled)return
+ button.disabled=true;csv.disabled=true;records=[]
+ const groups=[],count=indices.length*N
+ try{
+ for(let i of indices){
+ let rows=[]
+ for(let k=0;k<N;k++){
+ if(k%2===0){results.innerHTML='<progress max="'+count+'" value="'+records.length+'"></progress> '+T('Turnos ','Shifts ')+records.length+' / '+count;await new Promise(resolve=>setTimeout(resolve,0))}
+ let c=i===6?params.slice():Object.assign(base.slice(),scenarios[i]),s=create(c,params[14]+k,true)
+ while(s.t<480)step(s)
+ check(s)
+ const a=metrics(s).all,row=[s.total,s.done,s.lead/s.done,s.stats[2][4]/8,a.o,a.a,a.p,a.q,s.perfect/s.done,s.fail]
+ records.push([i,k+1,params[14]+k,...row]);rows.push(row)
+ }
+ groups.push({i,rows})
+ }
+ results.innerHTML='<table><tr>'+resultHeaders().map(v=>'<th>'+v+'</th>').join('')+'</tr>'+groups.map(({i,rows})=>{
+ const values=rows[0].map((_,j)=>interval(rows.map(r=>r[j]),j>=4&&j<=8)+(i&&j>=1&&j<=8?' '+interval(rows.map((r,k)=>r[j]-groups[0].rows[k][j]),false,true):''))
+ values.push(i?interval(rows.map((r,k)=>r[1]-groups[0].rows[k][1])):'—')
+ return '<tr data-index="'+i+'">'+[presets()[i],...values].map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+ }).join('')+'</table><small>'+experimentNote()+'</small>';csv.disabled=false
+ }catch(error){results.textContent=T('No fue posible verificar el balance del experimento.','Unable to verify experiment balances.');throw error}finally{button.disabled=false}
+}
+function download(){save('CEDIS.csv',URL.createObjectURL(new Blob(['\ufeffScenario,Run,Seed,Orders,Shipped,CycleMin,LinesPerHour,OEE,Availability,Performance,Quality,Perfect,Failures\n'+records.map(([i,...values])=>[presets()[i],...values.map(v=>Number.isFinite(v)?v:'')].join(',')).join('\n')],{type:'text/csv'})))}
+let steps=[
+[0,12,33,'Patio y andenes','Los avisos ASN anticipan el recibo. Si los tres andenes están ocupados, el tráiler espera. Agregue dos tráileres y revise YARD_WAIT.','Yard and docks','Add two trucks to test the queue at the three receiving doors.'],
+[0,12,27,'Recibo contra ASN','El auxiliar descarga una tarima y reserva una posición. Si se acumulan veinte tarimas pendientes, se frena la descarga.','Receiving','Unload against the expected shipment. Staging limits further unloading.'],
+[5,24,28,'Muestreo de calidad','Una muestra se inspecciona. El rechazo deja la tarima en cuarentena y libera la ubicación.','Quality sampling','Rejected pallets go to quarantine.'],
+[1,21,14,'Acomodo en reserva','El montacargas lleva ocho piezas a un nivel superior disponible. Observe PUTAWAY_CONFIRM.','Putaway','Store eight units in an available reserve slot.'],
+[1,29,11,'Reabasto','Una cara de surtido vacía tiene prioridad sobre el acomodo. Se baja una tarima de reserva al nivel uno.','Replenishment','Empty pick faces take priority over storage.'],
+[2,37,18,'Liberación de pedidos','Compare el flujo continuo con la liberación por olas cada 30 minutos. Observe la cola de líneas.','Order release','Compare continuous release with 30-minute waves.'],
+[2,22,11,'Surtido por lotes','El carrito agrupa líneas de distintos pedidos. La ruta alterna lados del pasillo. Tres operadores próximos ralentizan el flujo.','Batch picking','Follow the S route. Congestion slows workers.'],
+[3,43,11,'Verificación y empaque','El pedido espera todas sus líneas. Un error de empaque exige repetir el ciclo.','Packing','Wait for all lines and repeat defective packing.'],
+[4,43,26,'Clasificación y carga','La banda dirige cada caja a uno de cuatro destinos. Detenerla inmoviliza empaque y embarque.','Sort and load','Four shipping lanes share a belt. Stop it to test downtime.'],
+[4,45,33,'Salida y servicio','El tráiler sale por horario o al llenarse. El reloj de servicio corre desde la entrada del pedido.','Departure','Full or scheduled departures close orders.'],
+[8,17,12,'Conteo cíclico','Se muestrean ubicaciones del nivel uno. La exactitud usa discrepancias sintéticas.','Cycle counting','Pick-face checks use simulated discrepancies.'],
+[6,30,28,'Devoluciones','El daño durante la carga genera una devolución al salir el tráiler. Se separa una unidad dañada y se recuperan las demás si hay espacio.','Returns','Separate one damaged item and restock the remaining units when space permits.'],
+[1,23,24,'Averías y baterías','Provoque un paro y observe cómo la tarea se reanuda al concluir el tiempo de reparación.','Failures','Trigger a failure and watch the task resume.'],
+[7,49,6,'Supervisión','Revise los avisos del patio y los pasillos. Compare la utilización con las colas antes de asignar más personal.','Supervision','Check congestion and utilization before changing staffing.']]
+function guide(i){if(i<0||i>=14){filter=-1;home();show(0);return}
+tracking=0;stage=i;let [p,x,y,esTitle,esText,enTitle,enText]=steps[i];cx=x;cy=y;z=1.75;angle=flat?0:.23;who=S.workers.find(w=>w.p===p).id;filter=p;show(3);tourText(i);view.scrollIntoView({behavior:'smooth'})}
+function tourText(i){let [p,x,y,esTitle,esText,enTitle,enText]=steps[i];tour.innerHTML='<b>'+(i+1)+'/14 · '+T(esTitle,enTitle)+' · '+wid(S.workers[who])+'</b><p>'+T(esText,enText)+'</p><button onclick="guide(stage-1)">‹ '+T('Anterior','Previous')+'</button> <button class=primary onclick="guide(stage+1)">'+T('Siguiente','Next')+' ›</button> <button onclick="guide(-1)">'+T('Salir','Exit')+'</button>'}
+const terms={'ABC':'Rotación alta, media o baja según la demanda.','ASN':'Aviso anticipado del contenido de una entrega.','Andén':'Acceso de un vehículo al almacén.','Backorder':'Demanda pendiente por falta de existencias.','Cara de surtido':'Posición accesible al surtidor en el primer nivel.','Conteo cíclico':'Verificación periódica de una muestra de posiciones.','Contrapresión':'Una cola llena detiene el trabajo anterior.','FIFO':'Se atiende primero la entrada más antigua disponible.','IC 95 %':'Intervalo de confianza para la media, calculado con t de Student.','IRA':'Fracción de conteos que coinciden con el registro.','LPN':'Identificador de una unidad logística.','MTBF':'Tiempo medio operativo entre averías.','MTTR':'Duración media de la reparación. Aquí se usa un tiempo fijo.','OEE':'Eficiencia del trabajo según disponibilidad, ritmo y calidad.','Ola':'Liberación de varios pedidos al mismo tiempo.','OTIF':'Entrega puntual de todas las unidades acordadas.','OWE':'Indicador de espacio, rotación y calidad del flujo.','Pedido perfecto':'Embarque completo, puntual y sin daño.','RF':'Terminal de radiofrecuencia para confirmar tareas.','Réplica':'Turno independiente con otra semilla.','SKU':'Código de producto.','Slotting':'Elección de ubicaciones de almacenamiento.','Staging':'Espera temporal antes del acomodo.','TEEP':'Medida extendida de efectividad. Aquí se pondera por utilización.','Tote':'Contenedor para trasladar artículos agrupados.','WMS':'Sistema que administra tareas, ubicaciones y pedidos.'}
+const moreTerms=[
+['Acomodo','Putaway','Movimiento de recibo a reserva.','Move from receiving to reserve storage.'],
+['Analítica predictiva','Predictive analytics','Estimación de resultados futuros con datos históricos.','Estimation of future outcomes using past observations.'],
+['Conteo ciego','Blind count','Se cuenta sin consultar la existencia registrada.','Count without seeing the book balance.'],
+['Números aleatorios comunes','Common random numbers','Se usa la misma secuencia para comparar alternativas.','Reuse the demand draws when comparing scenarios.'],
+['Poka-yoke','Error proofing','Control que evita o detecta un error antes de avanzar.','Check that prevents or catches an error before the next step.'],
+['Reabasto','Replenishment','Transferencia de reserva a la cara de surtido.','Transfer from reserve to the pick face.'],
+['Reserva','Reserve','Existencias en los niveles superiores.','Inventory held on upper levels.'],
+['Restricción','Constraint','Recurso que limita la salida del sistema.','Resource that limits throughput.'],
+['RMA','RMA','Autorización para recibir una devolución.','Return merchandise authorization.'],
+['RTV','RTV','Producto destinado a devolución al proveedor.','Return to vendor.'],
+['Semilla','Seed','Valor inicial que permite reproducir la secuencia aleatoria.','Starting value for repeatable random draws.'],
+['Simulación de eventos','Event simulation','Los eventos cambian el estado del sistema. Aquí se evalúan cada 15 segundos simulados.','Events change system state. This model evaluates them every 15 simulated seconds.'],
+['Surtido por lotes','Batch picking','Un recorrido atiende líneas de varios pedidos.','One tour serves multiple orders.'],
+['Tasa de surtido','Fill rate','Proporción de pedidos cubiertos al liberarlos.','Fraction completely covered at release.'],
+['Tiempo de ciclo','Order cycle time','Minutos de liberación a salida del vehículo.','Minutes from release to truck departure.'],
+['Utilización','Utilization','Tiempo con carga sobre tiempo total.','Loaded time divided by scheduled time.']]
+const enTerms={'ABC':'Classification by demand frequency.','ASN':'Advance shipment notice.','Dock':'Bay for loading or unloading vehicles.','Backorder':'Demand awaiting stock.','Pick face':'Accessible picking slot on the first level.','Cycle count':'Periodic inventory check at a sample of locations.','Backpressure':'Downstream congestion stops upstream work.','FIFO':'First available receipt is served first.','95% CI':'Student t confidence interval for the mean.','IRA':'Fraction of physical counts matching recorded stock.','LPN':'License plate number for a handling unit.','MTBF':'Mean operating time between failures.','MTTR':'Mean repair duration, fixed here.','OEE':'Availability times performance times quality.','Wave':'Group of orders released together.','OTIF':'On time and in full.','OWE':'Warehouse space, turnover and quality effectiveness.','Perfect order':'Complete, on time and damage free.','RF':'Radio frequency device used to confirm tasks.','Replication':'Independent run using a new seed.','SKU':'Stock keeping unit.','Slotting':'Assignment of products to locations.','Staging':'Temporary holding area before storage.','TEEP':'OEE multiplied by utilization in this model.','Tote':'Container for picked items.','WMS':'System managing warehouse inventory, tasks and orders.'}
+for(const [k,l,a,b] of moreTerms){terms[k]=a;enTerms[l]=b}
+const eventData=`TRAILER_ARRIVE|Llegada de tráiler|Truck arrival
+DOOR_ASSIGN|Andén asignado|Dock assigned
+YARD_WAIT|Espera en patio|Waiting in yard
+ASN_RECEIPT_OPEN|Inicio de descarga|Unloading starts
+LPN_RECEIVE|Tarima recibida|Pallet received
+LPN_STAGE|Tarima en espera de acomodo|Pallet staged
+ASN_RECEIPT_CLOSE|Descarga completa|Unloading finished
+QC_HOLD|Pendiente de inspección|Inspection pending
+QC_INSPECT|Inspección|Inspection
+QC_RELEASE|Liberación de calidad|Quality release
+QC_REJECT|Rechazo de calidad|Quality rejection
+QUARANTINE_MOVE|Traslado a cuarentena|Moved to quarantine
+PUTAWAY_TASK|Acomodo asignado|Putaway assigned
+REPLEN_TASK|Reposición asignada|Replenishment assigned
+PUTAWAY_CONFIRM|Reserva actualizada|Reserve updated
+REPLEN_CONFIRM|Reposición terminada|Replenishment complete
+LOC_EMPTY|Ubicación vacía|Empty pick face
+ORDER_IN|Nuevo pedido|New order
+ORDER_ALLOCATE|Asignación completa|Full allocation
+RELEASE|Liberación continua|Continuous release
+WAVE_RELEASE|Ola liberada|Wave released
+BACKORDER|Pedido pendiente de inventario|Order awaiting stock
+BACKORDER_RELEASE|Línea pendiente disponible|Backordered line available
+PICK_TASK|Ruta asignada|Pick tour assigned
+LOC_VERIFY|Comprobación de ubicación|Location check
+ITEM_PICK|Artículo surtido|Item picked
+SHORT_PICK|Faltante en surtido|Short pick
+TOTE_DROP|Entrega de contenedor|Tote delivered
+PACK_OPEN|Inicio de empaque|Packing started
+PACK_VERIFY|Revisión de artículos|Items verified
+PACK_REWORK|Repetición de empaque|Packing rework
+CARTON_CLOSE|Caja cerrada|Carton closed
+LANE_PICK|Retiro de caja en carril|Carton collected at lane
+SORT_DIVERT|Selección de carril|Lane selected
+LOAD_CARTON|Carga de caja|Carton loaded
+CARTON_DAMAGE|Daño en carga|Loading damage
+TRAILER_ARRIVE_OUT|Vehículo listo para carga|Outbound truck ready
+SHIP_CONFIRM|Salida del vehículo|Truck departed
+CC_TASK|Conteo asignado|Count assigned
+CC_COUNT|Conteo registrado|Count recorded
+INV_ADJUST|Conciliación de diferencia simulada|Simulated discrepancy reconciled
+RMA_ARRIVE|Devolución pendiente|Return awaiting handling
+RMA_RECEIVE|Devolución recibida|Return received
+RMA_GRADE|Evaluación de devolución|Return inspection
+RMA_RESTOCK|Reingreso a existencias|Stock restored
+RTV_STAGE|Separación para proveedor|Held for vendor
+SHIFT_START|Inicio del turno|Shift started
+WRONG_LOC|Escaneo equivocado|Incorrect location scan
+LANE_FULL|Carril saturado|Lane at capacity
+FORKLIFT_DOWN|Avería de montacargas|Forklift failure
+FORKLIFT_UP|Montacargas disponible|Forklift available
+BATTERY_SWAP|Cambio de batería|Battery swap
+CONVEYOR_DOWN|Banda detenida|Conveyor stopped
+CONVEYOR_UP|Banda disponible|Conveyor available
+CONGESTION|Congestión de pasillo|Aisle congestion
+PACK_BACKLOG|Acumulación en empaque|Packing backlog
+LABOR_MOVE|Apoyo a surtido|Picking support
+STAGING_FULL|Zona de espera llena|Staging area full
+RACK_FULL|Reserva sin espacio|No reserve space
+SHORTAGE|Sin piezas en reserva|Reserve shortage
+REWORK|Corrección de tarea|Task repeated
+CHECK|Ronda de supervisión|Supervisor round`.split('\n').map(row=>row.split('|'))
+const eventMap=Object.fromEntries(eventData.map(([code,...data])=>[code,data]))
+const describe=code=>eventMap[code]?.[+english]||code
+function formulas(a){
+const v=n=>Number.isFinite(n)?n.toFixed(1):'—',ratio=(x,y)=>v(x)+' ÷ '+v(y)+' = '+pct(x/y)
+return '<div class=between><b>'+time(S.t)+' · '+T('Turno acumulado','Shift to date')+'</b><button onclick="help(2)">'+T('Actualizar','Refresh')+'</button></div><small>'+T('Se usan valores sin redondear. El guion indica que falta un denominador positivo.','Calculations use unrounded values. A dash means there is no positive denominator.')+'</small>'+[
+[T('Carga = minutos activos + paros','Loaded time = active minutes + downtime'),v(a.b)+' + '+v(a.d)+' = '+v(a.load)+' min'],
+[T('Disponibilidad = minutos activos / carga','Availability = active time / loaded time'),ratio(a.b,a.load)],
+[T('Rendimiento = minutos ideales de los intentos / minutos activos','Performance = ideal minutes for all attempts / active minutes'),ratio(a.i,a.b)],
+[T('Calidad = minutos ideales conformes / minutos ideales totales','Quality = good ideal minutes / total ideal minutes'),ratio(a.e,a.i)],
+['OEE = A × P × Q',pct(a.a)+' × '+pct(a.p)+' × '+pct(a.q)+' · '+ratio(a.e,a.load)],
+[T('Utilización = carga / tiempo planificado','Utilization = loaded / scheduled time'),ratio(a.load,a.t)],
+[T('TEEP = OEE × utilización','TEEP = OEE × utilization'),pct(a.o)+' × '+pct(a.u)+' = '+pct(a.o*a.u)],
+[T('OWE = ocupación máxima × rotación diaria sobre el máximo × fracción de piezas perfectas','OWE = peak occupancy × daily turnover on peak stock × perfect unit share'),pct(S.peak/(1280*cfg[33]))+' × '+pct(S.pieces*1440/(S.peak*S.t))+' × '+pct(S.goodPieces/S.pieces)+' = '+pct(S.pieces?S.goodPieces*1440/(1280*cfg[33]*S.t):NaN,2)],
+[T('Pedido perfecto = completos, puntuales y sin daño / embarcados','Perfect order = complete, on time and undamaged / shipped'),ratio(S.perfect,S.done)+' · '+cfg[16]+' min'],
+[T('Ciclo medio del turno desde liberación hasta salida. El tablero usa los últimos 30 pedidos.','Shift average from release to departure. Dashboard uses the last 30 orders.'),v(S.lead)+' ÷ '+S.done+' = '+v(S.lead/S.done)+' min'],
+[T('IRA = conteos correctos / conteos','IRA = matching counts / counts'),ratio(S.checked-S.miss,S.checked)],
+[T('Surtido = completos al primer intento / liberados','Fill rate = fully covered at first attempt / released'),ratio(S.first,S.released)],
+[T('IC 95 % = media ± t × desviación estándar / √n','95% CI = mean ± t × standard deviation / √n'),'n = '+reps.value+' · t = '+({5:2.776,10:2.262,20:2.093,30:2.045})[reps.value]+T(' · Diferencias pareadas, n − 1 grados de libertad',' · Paired differences, n − 1 degrees of freedom')]
+].map(([l,val])=>'<p class=soft>'+l+'<br><b>'+val+'</b></p>').join('')}
+function help(i){
+let a=metrics(S).all,head=T(['Guía de uso','Términos','Fórmulas','Eventos WMS','Derechos y uso académico'],['Guide','Terms','Formulas','WMS events','Rights and academic use'])
+bodyHelp.innerHTML='<div class=row>'+head.map((x,k)=>'<button class="'+(k===i?'on':'')+'" onclick="help('+k+')">'+x+'</button>').join('')+'</div><hr>'+[
+T('<h3>Objetivo</h3><p>Pruebe una decisión de capacidad y mida el efecto sobre pedidos perfectos, tiempos y trabajo pendiente.</p><h3>Primeros cinco minutos</h3><p>Seleccione la base y 5×. Al llegar a las 07:00 pause, revise las colas y abra Detalle. Vuelva a iniciar y provoque una avería en Parámetros. Compare la hora móvil con el turno.</p><h3>Cámara y colores</h3><p>Arrastre para rotar, use Mayús y arrastre para desplazar o arrastre el plano 2D. Use + y − para acercarse y ⌂ para volver. En demostración elija una zona. Amarillo identifica A, turquesa B y gris C. Llenado usa rojo para pocas piezas. Frecuencia y antigüedad destacan en naranja las posiciones más visitadas y antiguas.</p><h3>Cinco ejercicios</h3><ol><li>¿La demanda alta aumenta embarques o pendientes?</li><li>¿Qué ocurre al reducir dos surtidores?</li><li>¿Cuánto cambia el ciclo sin ABC?</li><li>¿Qué pérdida explica una avería?</li><li>¿Cuál es el costo en servicio de las olas largas?</li></ol><h3>Práctica de diagnóstico</h3><p>Agregue 20 pedidos. Identifique la primera cola que crece. Compare la operación base y la temporada alta por pedido perfecto y OEE. Reduzca el MTBF de la banda, mida la espera y contraste dos decisiones con las mismas semillas, un surtidor adicional o salidas más frecuentes.</p><h3>Solución de problemas</h3><p>Si el reloj no avanza, pulse Continuar o Reiniciar. Abra el HTML en un navegador con JavaScript. Reduzca calidad o use el plano 2D si baja la fluidez.</p>','<h3>Exercise</h3><p>Add 20 orders and identify the first growing queue. Compare peak and baseline service against OEE. Lower belt MTBF and measure waiting. Compare one more picker against earlier departures using the same seeds.</p><p><b>First five minutes</b></p><p>Run the baseline at 5×. Pause at 07:00, inspect queues in Details and trigger a failure in Parameters. Compare the rolling hour with the full shift.</p><h3>Camera and colors</h3><p>Drag to rotate, Shift-drag to pan. Use + and − to zoom. In Demo mode select a zone. Yellow, teal and gray indicate A, B and C. Red indicates low fill. Orange highlights frequent picks or older stock.</p><h3>Five exercises</h3><ol><li>Does peak demand increase shipments or backlog?</li><li>What changes with two fewer pickers?</li><li>How does random slotting affect cycle time?</li><li>Which loss increases during a failure?</li><li>How do longer waves affect service?</li></ol><h3>Troubleshooting</h3><p>Use Resume or Restart if paused. Switch to 2D or lower the quality setting on slower devices.</p>'),
+'<input type=search placeholder="'+T('Buscar un término','Search terms')+'"  oninput="bodyHelp.querySelectorAll(\'p\').forEach(p=>p.hidden=!p.textContent.toLowerCase().includes(this.value.toLowerCase()))">'+Object.entries(T(terms,enTerms)).map(([k,v])=>'<p><b>'+k+'</b> · '+v+'</p>').join(''),
+formulas(a),
+'<p>'+T('Catálogo de operaciones. La bitácora muestra solo eventos ocurridos.','Operation catalog. The log only shows events that occurred.')+'</p>'+eventData.map(([k])=>'<p><b>'+k+'</b> · '+describe(k)+'</p>').join(''),
+'<h3>'+$('creator').textContent+'</h3><p>'+$('rights').textContent+'</p><p>'+T('El aviso se refiere a esta versión del simulador. Las obras citadas pertenecen a sus respectivos titulares.','This notice applies to this version of the simulator. The referenced works belong to their respective rights holders.')+'</p><p>'+T('Simulación educativa con datos sintéticos. Valide rutas, tiempos y probabilidades con el WMS antes de tomar decisiones. Consulte las fuentes al pie.','Educational simulation with synthetic data. Validate routes, timings and probabilities against WMS records before making decisions. See references below.')+'</p>'][i]
+if(!modal.open)modal.showModal()}
+function welcome(){
+$('intro').innerHTML='<div class=between><b>CEDIS · 3D</b><div class=row><button onclick="setLanguage(false);welcome()">Español</button><button onclick="setLanguage(true);welcome()">English</button></div></div><h2 style="margin-top:18px">'+T('¿Qué cambiaría en el próximo turno?','What would you change next shift?')+'</h2><p>'+T('Observe un turno de ocho horas. Modifique la demanda, los equipos o la plantilla y compare el servicio con la eficiencia.','Observe an eight-hour shift. Adjust demand, equipment or staffing and compare service with efficiency.')+'</p><div class=row style="margin:16px 0"><button class=primary onclick="intro.close()">'+T('Explorar simulador','Explore simulator')+'</button><button onclick="intro.close();help(0)">'+T('Abrir guía','Open guide')+'</button></div><small>'+$('rights').textContent+'</small>'
+if(!$('intro').open)$('intro').showModal()
+}
+function setLanguage(v){
+ const chosen=[...choices.querySelectorAll('input')].map(e=>e.checked)
+ const scroll=panel.scrollTop
+ english=v
+ $('creator').textContent=T('Creador de esta versión académica · Dr. Juan Baldemar Garza Villegas','Creator of this academic version · Dr. Juan Baldemar Garza Villegas')
+ $('rights').textContent=T('© 2026 Dr. Juan Baldemar Garza Villegas. Todos los derechos reservados. Se permite el uso de este sitio con fines académicos.','© 2026 Dr. Juan Baldemar Garza Villegas. All rights reserved. Academic use of this site is permitted.')
+ $('rightsLink').textContent=T('Derechos y uso académico','Rights and academic use')
+ document.documentElement.lang=v?'en':'es'
+ document.title=T('Simulador 3D de CEDIS','3D Warehouse Simulator')+' | Dr. Juan Baldemar Garza Villegas'
+ for(let [node,original,translated] of fixedLabels)node.nodeValue=v?translated:original
+ es.setAttribute('aria-pressed',!v);en.setAttribute('aria-pressed',v)
+ try{localStorage.setItem('cedis-locale',document.documentElement.lang)}catch{}
+ es.className=v?'':'on';en.className=v?'on':'';let k=Math.max(0,scenario.selectedIndex);scenario.innerHTML=presets().map((a,i)=>'<option '+(i===6?'disabled':'')+'>'+a+'</option>').join('');scenario.selectedIndex=k
+choices.innerHTML=presets().map((x,i)=>'<label><input id=opt'+i+' type=checkbox '+(i===0?'checked disabled':[1,4,5].includes(i)?'checked':'')+'>'+x+'</label>').join('')
+cams.innerHTML=T(['Inicio','Racks','Pasillo','Recibo','Empaque','Embarque','General'],['Home','Racks','Aisle','Receiving','Packing','Shipping','Overview']).map((l,i)=>'<button onclick="cam('+i+')">'+l+'</button>').join('')
+stops.innerHTML=steps.map((a,i)=>'<button onclick="guide('+i+')">'+(i+1)+'. '+a[v?5:3]+'</button>').join('')
+chosen.forEach((value,i)=>$('opt'+i).checked=value)
+ if(S){show(tab);panel.scrollTop=scroll;if(stage>=0)tourText(stage);draw()}
+ if(results.querySelector('table')){
+ let headers=resultHeaders()
+ results.querySelectorAll('th').forEach((e,i)=>e.textContent=headers[i])
+ results.querySelectorAll('tr[data-index]').forEach(e=>e.cells[0].textContent=presets()[+e.dataset.index])
+ results.querySelector('small').textContent=experimentNote()
+ }
+ $('classroom').innerHTML='<h2>'+T('Aplicación en clase','Classroom application')+'</h2><p>'+T('Para representar otro almacén, registre demanda por hora, tiempos por proceso, capacidad y fallas. Ajuste los parámetros, repita con las mismas semillas y contraste los resultados con registros del WMS.','To represent a different facility, record hourly demand, process times, capacity and failures. Edit the parameters, rerun matching seeds and compare results to WMS records.')+'</p><div class=row><button onclick="welcome()">'+T('Bienvenida','Welcome')+'</button><button onclick="help(2)">'+T('Fórmulas con datos del turno','Shift calculations')+'</button></div>'
+ refs.innerHTML=v?'<p>Each shift runs from 06:00 to 14:00. At 1×, a second represents one minute. The model advances in 15-second steps. It starts with 23 people, 160 SKUs and four levels. Orders contain one to three single-unit lines. A reproducible seed controls arrivals, sampling and errors. Routes are approximate.</p><p>Standards are in minutes per unit. If packing has no queue and more than six lines await picking, cross-training increases picking speed by 12%. The assumed counting discrepancy rate is 2%. OEE covers five operating processes. Only pick faces are cycle-counted. Support staff are excluded from OEE. Calibrate each ideal cycle using clean runs under normal and high demand, in minutes per pallet, move, line, order or carton. Investigate performance above 100%. Travel is illustrative. Use lines per hour for comparisons only.</p><button onclick="help(2)">View formulas and results</button>':'<p>Turno de 06:00 a 14:00. A 1× transcurre un minuto simulado por segundo. El modelo avanza cada 15 segundos simulados. La configuración base tiene 23 personas, 160 SKU y cuatro niveles. Se generan de una a tres líneas por pedido, con una pieza por línea. La inspección, los errores y las llegadas se sortean con semilla reproducible. La animación representa recorridos aproximados.</p><p>El estándar se expresa en minutos por unidad. El apoyo de empaque se aproxima con 12 % adicional de velocidad en surtido si hay más de seis líneas y no hay cola de empaque. Las diferencias de conteo se simulan al 2 %. El OEE usa cinco procesos y excluye los puestos de soporte. OWE y TEEP son adaptaciones didácticas. El conteo cíclico revisa las caras de surtido. Para calibrar los estándares, mida ciclos sin paros ni errores con demanda normal y alta, en minutos por tarima, movimiento, línea, pedido o caja. Revise rendimientos superiores al 100 %. Los traslados son ilustrativos. Compare líneas por hora solo entre escenarios. Los tiempos y probabilidades requieren validación local.</p><button onclick="help(2)">Ver fórmulas y resultados</button>'
+}
+const fixedLabels=[]
+const translations=Object.fromEntries(`Simulador 3D de operaciones en CEDIS|3D Warehouse Operations Simulator
+Inventario multinivel, flujo de pedidos y OEE en tiempo real · Datos sintéticos · Creador de esta versión académica ·|Multi-level storage, order flow and live OEE · Synthetic data · Creator of this academic version ·
+Reiniciar|Restart
+Modo demostración|Demo mode
+Manual · Word|Manual · Word (ES)
+Tarea · Word|Assignment · Word (ES)
+Guía de uso|User guide
+Glosario y fórmulas|Glossary and formulas
+Salir|Exit
+Plano 2D|2D plan
+Luz|Lighting
+Por hora|Time of day
+Amanecer|Dawn
+Mediodía|Midday
+Atardecer|Dusk
+Nocturna|Night
+Fría|Cool
+Intensidad|Intensity
+Clase ABC|ABC class
+Llenado|Fill level
+Frecuencia|Pick frequency
+Antigüedad|Age
+Cartón|Cardboard
+Niveles|Levels
+Etiquetas|Labels
+Escaneos|Scans
+Personal|Staff
+Sin etiquetas|None
+Mapa de calor|Traffic heatmap
+Luz por presencia|Occupancy lighting
+Calidad|Quality
+Alta|High
+Media|Medium
+Máxima|Maximum
+Automática|Automatic
+Baja|Low
+Pantalla completa|Full screen
+Guardar imagen|Save image
+Arrastre para girar e inclinar. Use la rueda para acercar y seleccione una persona o rack.|Drag to orbit and tilt. Scroll to zoom. Select a worker or rack.
+Tiempo del personal y pérdidas|Staff time and losses
+Últimos 60 min|Last 60 min
+Turno completo|Full shift
+Tendencia del OEE · 60 min móviles|OEE trend · Rolling 60 minutes
+Inventario por hilera y nivel|Inventory by rack row and level
+Seleccione una celda para localizarla. N1 abajo · N2 a N4 en reserva. Cada posición admite 8 unidades.|Select a slot to locate it. N1 is the pick face and higher levels are reserve. Each holds 8 units.
+Experimento de escenarios|Scenario experiment
+Compare turnos de ocho horas con la misma semilla por réplica. La demanda puede variar según el intervalo de llegada. Seleccione los escenarios que desee contrastar.|Compare eight-hour shifts with a shared seed per replication. Arrival intervals can change demand. Select the scenarios to compare.
+Réplicas|Replications
+Correr experimento|Run experiment
+Descargar CSV|Download CSV
+Recorrido guiado|Guided tour
+Supuestos y referencias|Assumptions and references
+Cerrar|Close`.split('\n').map(line=>line.split('|')))
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
+while(walker.nextNode()){let n=walker.currentNode,k=n.nodeValue.trim();if(Object.hasOwn(translations,k))fixedLabels.push([n,n.nodeValue,n.nodeValue.replace(k,translations[k])])}
+$('es').addEventListener('click',()=>setLanguage(false))
+$('en').addEventListener('click',()=>setLanguage(true))
+let remembered=false
+try{remembered=localStorage.getItem('cedis-locale')==='en'}catch{}
+let last=performance.now(),credit=0,updated=0,frame=0
+function tick(now){let dt=Math.min(.35,(now-last)/1000);last=now
+if(running){credit+=dt*speed;while(credit>=.25&&S.t<480){step(S);credit-=.25}if(S.t>=480){running=false;credit=0;check(S);refresh()}}
+if(now-updated>400){refresh();updated=now}
+if(now-frame>33){draw();frame=now}requestAnimationFrame(tick)}
+window.onkeydown=e=>{if(e.key==='Escape'&&view.classList.contains('demo'))demo(false)}
+new ResizeObserver(resize).observe(scene);setLanguage(remembered);rate(1);camera(false);resize();reset();draw();requestAnimationFrame(tick)
+try{if(!localStorage.getItem('cedis-intro-v3')){welcome();localStorage.setItem('cedis-intro-v3','1')}}catch{}
+</script></html>
